@@ -16,6 +16,7 @@
   .sub { font-size: 21px; color: var(--soft); }
   #picker { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 4px; }
   .lbl { font-size: 20px; color: var(--soft); }
+  @media (min-width: 701px) { #picker .lbl { min-width: 142px; } }   /* so the buttons don't shift when its text changes */
   .row-break { flex-basis: 100%; height: 0; }
   #msg { font-size: 19px; color: var(--soft); opacity: 0; transition: opacity .4s; }
   #msg.show { opacity: 1; }
@@ -126,6 +127,18 @@
     body.running #picker, body.running .sub { display: none; }
     body.running header { overflow: visible; flex: none; }
   }
+  /* upright phones (UPRIGHT in main.js has the same query): the ? beside the title, and controls big enough to tap */
+  @media (max-width: 700px) and (min-height: 501px) {
+    header { align-items: center; }
+    .sub { order: 1; flex-basis: 100%; line-height: 1.15; }
+    #picker { order: 2; }
+    #picker button { min-height: 34px; }
+    #helpBtn { width: 44px; height: 44px; }
+    footer { row-gap: 4px; padding-bottom: 8px; }
+    footer button { min-height: 44px; min-width: 48px; }
+    .check { min-height: 44px; }
+    input[type=range] { height: 44px; }
+  }
   /* sideways phones: in a run, only the ? stays at the top, and the controls fit one line */
   @media (max-height: 500px) {
     body.running header { position: absolute; top: 0; right: 0; z-index: 2; padding: 6px 10px; }
@@ -153,7 +166,7 @@
 <main><canvas id="c"></canvas></main>
 <div id="tip" hidden><b></b><span></span></div>
 <footer>
-  <button id="play">▶ play</button>
+  <button id="play">▶&#xFE0E; play</button>
   <button id="reset">↺ reset</button>
   <div class="speed-group"><span class="lbl">years per second</span><div id="speeds"></div></div>
   <span id="year">0 years</span>
@@ -183,7 +196,7 @@
       <ul>
         <li><strong>Pick 1 to 5 trees</strong> from the buttons at the top. The second row has trees from other
           parts of the world.</li>
-        <li><strong>Press ▶ play.</strong> Each second is one year. Use <strong>1×, 5× or 20×</strong> to speed
+        <li><strong>Press ▶&#xFE0E; play.</strong> Each second is one year. Use <strong>1×, 5× or 20×</strong> to speed
           time up; some trees live for thousands of years.</li>
         <li><strong>Pause</strong> at any time, or drag the slider to move through the years.</li>
         <li><strong>Reset</strong> clears the trees back to seed. Your trees stay chosen, and you can pick
@@ -192,6 +205,9 @@
         <li><strong>Let trees die</strong>: leave it ticked to see each tree die at the end of a typical
           lifespan. Untick it to keep every tree alive, so you can compare them all at full size; a note shows
           when each one would have died.</li>
+        <li><strong>Point at a tree</strong>, or tap it, to read a short fact about it.</li>
+        <li><strong>Watch for history facts</strong>: as the years pass, notes appear about what was happening in the
+          world that many years ago. Tick <strong>Mute history facts</strong> to hide them.</li>
       </ul>
       <h3>Reading the picture</h3>
       <ul>

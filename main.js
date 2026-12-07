@@ -334,6 +334,8 @@ new ResizeObserver(() => {
 // Phones, upright or sideways (index.html's styles use the same query).
 const PHONE = window.matchMedia('(max-width: 700px), (max-height: 500px)');
 
+const UPRIGHT = window.matchMedia('(max-width: 700px) and (min-height: 501px)');
+
 // ---------- pencil strokes
 // Every stroke takes a seed so its wobble is the same every frame (no boiling).
 function pline(x1, y1, x2, y2, seed, w = 1, a = 0.85, passes = 2, wob = 1) {
@@ -709,22 +711,22 @@ function wrap(text, maxW) {
 
 // Label lines for one tree: name, Latin name, height, then its status.
 // Each line shrinks to fit the column and, if it still doesn't fit, wraps.
-function labelLines(sp, st, colW) {
-  const fs = colW < 150 ? 17 : 21;
+function labelLines(sp, st, colW, narrowest) {
+  const fs = narrowest < 60 ? 13 : narrowest < 150 ? 17 : 21;   // the same for every tree
   const yrs = n => Math.floor(n).toLocaleString();
   const lines = [
     { text: sp.name, size: fs, weight: 600, alpha: 0.9 },
   ];
-  if (!(PHONE.matches && pickerLocked())) lines.push({ text: sp.sci, size: fs - 4, alpha: 0.55 });   // no room in a run on a phone
+  if (!(PHONE.matches && pickerLocked())) lines.push({ text: sp.sci, size: Math.max(12, fs - 4), alpha: 0.55 });   // no room in a run on a phone
   if (st.alive) {
     lines.push({ text: fmtM(st.h), size: fs - 1, alpha: 0.85 });
     const status = [];
     if (st.full) status.push('full size');
     if (st.overdue) status.push(`† would have died at ${yrs(sp.life)}`);
-    if (status.length) lines.push({ text: status.join(' · '), size: fs - 3, alpha: 0.6 });
+    if (status.length) lines.push({ text: status.join(' · '), size: Math.max(12, fs - 3), alpha: 0.6 });
   } else {
     lines.push({ text: `† died at ${yrs(sp.life)}`, size: fs - 1, alpha: 0.85 });
-    lines.push({ text: `reached ${fmtM(st.h)}`, size: fs - 3, alpha: 0.6 });
+    lines.push({ text: `reached ${fmtM(st.h)}`, size: Math.max(12, fs - 3), alpha: 0.6 });
   }
   return lines.flatMap(ln => fitLine(ln, colW - 8));
 }
@@ -750,22 +752,22 @@ const labelHeight = lines => lines.reduce((sum, ln) => sum + ln.size * 1.05 + 2,
 
 // Room under the ground for the tallest label any tree here could need (dead, or overdue at full size),
 // so the ground line doesn't move during a run.
-function labelRoom(colW) {
+function labelRoom(widths) {
+  const narrowest = Math.min(...widths);
   let room = 0;
-  for (const tr of trees) {
-    const sp = tr.sp;
+  trees.forEach(({ sp }, i) => {
     const old = { h: sp.H, full: true, alive: true, overdue: true };
     const dead = { h: sp.H, full: true, alive: false, overdue: true };
-    room = Math.max(room, labelHeight(labelLines(sp, old, colW)), labelHeight(labelLines(sp, dead, colW)));
-  }
+    room = Math.max(room, labelHeight(labelLines(sp, old, widths[i], narrowest)), labelHeight(labelLines(sp, dead, widths[i], narrowest)));
+  });
   return Math.ceil(room) + 8;
 }
 
-function drawLabel(tr, st, cx, gy, colW) {
+function drawLabel(tr, st, cx, gy, colW, narrowest) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   let y = gy + 6;
-  for (const ln of labelLines(tr.sp, st, colW)) {
+  for (const ln of labelLines(tr.sp, st, colW, narrowest)) {
     y += ln.size * 1.05 + 2;
     ctx.font = ln.font;
     ctx.globalAlpha = ln.alpha;
@@ -793,10 +795,57 @@ const maxYear = () => (trees.length ? Math.max(...trees.map(t => t.sp.life)) + 2
 
 // Fits the scale to the chosen trees. Only used during a run (see render), so choosing trees
 // doesn't give away how big they get; before the first run the scale fits every species.
-function targetView(colW, plotH) {
-  let h = 0, w = 0;
-  for (const sp of pickerLocked() ? trees.map(tr => tr.sp) : SPECIES) { h = Math.max(h, sp.H); w = Math.max(w, spanOf(sp)); }
-  return Math.max(3, h * 1.12, w * plotH / (colW * 0.92));
+function targetView(widths, plotH) {
+  const run = pickerLocked();
+  let h = 3;
+  (run ? trees.map(tr => tr.sp) : SPECIES).forEach((sp, i) => {
+    h = Math.max(h, sp.H * HEADROOM, spanOf(sp) * plotH / ((run ? widths[i] : widths[0]) * CROWN_FIT));
+  });
+  return h;
+}
+const HEADROOM = 1.12;                  // sky above the tallest tree
+const CROWN_FIT = 0.92;                 // how much of its column a crown may fill
+const MIN_COL = 44;                     // narrowest column (px); wider if a word of the tree's name needs it
+
+// The width of each tree's column. Equal, unless crowns that wide would shrink the whole drawing: then, in a
+// run only (so picking trees gives nothing away), wide trees get wider columns and narrow ones narrower.
+function columnWidths(avail, plotH) {
+  const n = trees.length || 5, equal = avail / n;     // no trees yet: lay out as for 5
+  if (!trees.length || !pickerLocked()) return Array(n).fill(equal);
+  const spans = trees.map(tr => spanOf(tr.sp)), sum = a => a.reduce((x, y) => x + y, 0);
+  ctx.font = '600 12px Caveat, cursive';               // the smallest a name gets
+  const least = trees.map(tr => Math.max(MIN_COL, ...tr.sp.name.split(' ').map(word => ctx.measureText(word).width + 8)));
+  if (sum(least) > avail) return Array(n).fill(equal);
+  // each tree gets what its crown needs at this scale (px per metre), or `floor` if that's more
+  const at = (pxm, floor) => spans.map((s, i) => Math.max(floor, least[i], s * pxm / CROWN_FIT));
+  const most = (lo, hi, fits) => {                     // the biggest value that fits
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  const best = plotH / (Math.max(...trees.map(tr => tr.sp.H)) * HEADROOM);   // the scale the heights allow
+  const widths = sum(at(best, 0)) <= avail
+    ? at(best, most(0, equal, f => sum(at(best, f)) <= avail))            // it fits: share out what's left
+    : at(most(0, best, p => sum(at(p, 0)) <= avail), 0);              // too wide: as big as will fit
+  const spare = (avail - sum(widths)) / n;                                    // (only rounding)
+  return widths.map(w => w + spare);
+}
+
+// The columns and ground line for a sheet this size, worked out only when something they depend on changes.
+let layoutKey = '', layoutNow = null;
+function layout(W, H) {
+  const L = 58, R = 16, T = 26, x0 = L + 34, avail = W - R - x0;
+  const key = [W, H, pickerLocked(), PHONE.matches, trees.map(tr => tr.sp.id)].join();
+  if (key === layoutKey) return layoutNow;
+  const ground = widths => H - Math.max(70, labelRoom(widths));
+  const plot = gy => Math.max(20, gy - T);             // never 0 or less, or drawGrid wouldn't end
+  const n = trees.length || 5;
+  let widths = columnWidths(avail, plot(ground(Array(n).fill(avail / n))));
+  widths = columnWidths(avail, plot(ground(widths)));  // again, as narrower columns can need taller labels
+  const gy = ground(widths);
+  let x = x0;
+  const cols = widths.map(w => { const col = { x0: x, cx: x + w / 2, w }; x += w; return col; });
+  layoutKey = key;
+  return layoutNow = { L, R, T, x0, gy, plotH: plot(gy), widths, cols, narrowest: Math.min(...widths) };
 }
 
 function render(dt) {
@@ -805,12 +854,10 @@ function render(dt) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.globalAlpha = 1;
   ctx.drawImage(paper, 0, 0, W, H);
-  const L = 58, R = 16, T = 26;
-  const x0 = L + 34, colW = (W - R - x0) / (trees.length || 5);   // no trees yet: lay out as for 5
-  const B = Math.max(70, labelRoom(colW));
-  const gy = H - B, plotH = Math.max(20, gy - T);   // never 0 or less, or drawGrid wouldn't end
+  const { L, R, T, x0, gy, plotH, widths, cols, narrowest } = layout(W, H);
+  if (gy - T < 40) { hits = []; view.settled = true; return; }   // no room (a phone before a run): blank paper
   const states = trees.map(tr => stateAt(tr.sp, year));
-  const target = pickerLocked() || !view.h ? targetView(colW, plotH) : view.h;   // between runs the scale stays put
+  const target = pickerLocked() || !view.h ? targetView(widths, plotH) : view.h;   // between runs the scale stays put
   view.h = view.h ? view.h + (target - view.h) * (1 - Math.exp(-dt * 4)) : target;
   if (Math.abs(target - view.h) < target * 1e-4) view.h = target;   // close enough: the scale has settled
   view.settled = view.h === target;
@@ -824,13 +871,13 @@ function render(dt) {
   drawGround(L, R, gy, W);
   drawPerson(L + 17, gy, pxm);
   hits = trees.map((tr, i) => {
-    const cx = x0 + colW * (i + 0.5);
+    const { cx, w, x0: left } = cols[i];
     drawTree(tr, states[i], cx, gy, pxm);
-    drawLabel(tr, states[i], cx, gy, colW);
+    drawLabel(tr, states[i], cx, gy, w, narrowest);
     const top = Math.min(gy - states[i].h * pxm - 12, gy - 70);   // the tree as drawn now, plus its label
-    return { sp: tr.sp, x0: cx - colW / 2, x1: cx + colW / 2, y0: top, y1: H };
+    return { sp: tr.sp, x0: left, x1: left + w, y0: top, y1: H };
   });
-  drawHistory(dt, { x0, colW, T, gy, pxm, right: W - R });
+  drawHistory(dt, { x0, cols, T, gy, pxm, right: W - R });
   ctx.globalAlpha = 1;
 }
 
@@ -851,7 +898,7 @@ function clearHistory() { hist = null; histPending = 0; histPrev = year; }
 function placeHistory(text, g) {
   const later = year + (HIST_IN + histHold() + HIST_OUT) * speed, pad = 10;
   const boxes = trees.map((tr, i) => {
-    const st = stateAt(tr.sp, later), cx = g.x0 + g.colW * (i + 0.5);
+    const st = stateAt(tr.sp, later), cx = g.cols[i].cx;
     if (tr.sp.form === 'palm') {                         // from the foot of its trunk across to its leaning crown
       const foot = cx - palmShift(tr.sp) * g.pxm, half = st.cw * FROND / 2 * g.pxm + pad;
       return { x1: foot - half, x2: foot + tr.sp.P.lean * st.h * g.pxm + half, y1: g.gy - (st.h + st.cw * 0.1) * g.pxm - pad };
@@ -913,6 +960,7 @@ function drawHistory(dt, g) {
 const $ = s => document.querySelector(s);
 const scrub = $('#scrub'), playBtn = $('#play');
 let msgTimer = 0;
+const app = document.querySelectorAll('header, main, footer');
 let introUp = false;                    // the intro is covering the app
 
 // After a mouse click or tap a control lets go of the focus, so Space plays and pauses. Someone moving
@@ -929,7 +977,7 @@ function say(text) {
 
 function buildPicker() {
   const box = $('#picker');
-  box.innerHTML = '<span class="lbl">pick 1–5 trees:</span>';
+  box.innerHTML = '<span class="lbl"></span>';   // its text, and the buttons' tooltips, are set by syncPickerLock
   for (const sp of SPECIES) {
     if (sp.group === 'more' && !box.querySelector('.row-break')) {
       const br = document.createElement('span');
@@ -939,7 +987,6 @@ function buildPicker() {
     const b = document.createElement('button');
     b.textContent = sp.name;
     b.dataset.id = sp.id;
-    b.title = sp.sci;
     b.onclick = () => { toggle(sp.id); dropFocus(b); };
     box.appendChild(b);
   }
@@ -967,7 +1014,7 @@ function toggle(id) {
 
 function setPlaying(p) {
   playing = p;
-  playBtn.textContent = p ? '❚❚ pause' : '▶ play';
+  playBtn.textContent = p ? '❚❚ pause' : '▶︎ play';
 }
 
 playBtn.onclick = () => {
@@ -987,8 +1034,14 @@ function syncPickerLock() {
   if (locked === lockedShown) return;
   lockedShown = locked;
   document.body.classList.toggle('running', locked);   // on phones this hides the picker
-  document.querySelectorAll('#picker button').forEach(b => { b.disabled = locked; });
-  $('#picker').title = locked ? 'Press Reset to choose different trees' : '';
+  const why = 'Press Reset to choose different trees';
+  for (const sp of SPECIES) {
+    const b = $(`#picker [data-id=${sp.id}]`);
+    b.disabled = locked;
+    b.title = locked ? why : sp.sci;
+  }
+  $('#picker').title = locked ? why : '';                // and between the buttons
+  $('#picker .lbl').textContent = locked ? 'reset to pick again:' : 'pick 1–5 trees:';
 }
 
 const SPEEDS = [1, 5, 20];
@@ -1038,16 +1091,21 @@ function guideTab(name) {
   guide.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
 }
 
-let guideFrom = null;                   // what had the focus before the panel opened
+let guideFrom = null, guideResume = false;   // what had the focus, and whether a run was playing, before the panel opened
 
 function openGuide() {
   guideFrom = document.activeElement;
+  guideResume = playing;
+  setPlaying(false);
+  app.forEach(el => { el.inert = true; });   // keep the keyboard in the panel
   guide.hidden = false;
   $('#guideClose').focus();
 }
 
 function closeGuide() {
   guide.hidden = true;
+  app.forEach(el => { el.inert = false; });
+  if (guideResume) setPlaying(true);
   guideFrom.focus();                    // (if it was the page itself, this does nothing)
 }
 
@@ -1090,13 +1148,13 @@ window.addEventListener('pointerdown', e => { if (e.target !== cv) pointer = nul
 // The sheet is redrawn only when something on it has changed (or is still moving: the scale, a history fact).
 let drawn = [];                         // what the last drawing showed
 function needsDraw() {
-  if (introUp) return false;            // the intro covers it
+  if (introUp || !guide.hidden) return false;   // covered by the intro, or stopped behind the information panel
   const now = [year, letDie, trees, view.h, pickerLocked(), PHONE.matches, paper, hist];
   if (view.settled && !hist && !histPending && now.every((v, i) => v === drawn[i])) return false;
   drawn = now;
   return true;
 }
-document.fonts.addEventListener('loadingdone', () => { fitted.clear(); drawn = []; });   // redo text in the web font
+document.fonts.addEventListener('loadingdone', () => { fitted.clear(); layoutKey = ''; drawn = []; });   // redo text in the web font
 
 let yearShown = -1;
 function frame(t) {
@@ -1124,7 +1182,8 @@ function frame(t) {
 const POSTER_AGES = [20, 60, 100, 300];
 
 // `bare` leaves the paper out (the intro lays the art over paper that fills the window).
-function drawPoster(kind, bare, k = 2.4) {
+// `big` is larger captions, for the intro on an upright phone, where the art is small.
+function drawPoster(kind, bare, k = 2.4, big = false) {
   const W = 1500, H = 1000;   // laid out at 1500×1000, drawn at k× (2.4 makes 3600×2400)
   const out = document.createElement('canvas');
   out.width = Math.round(W * k); out.height = Math.round(H * k);
@@ -1171,9 +1230,9 @@ function drawPoster(kind, bare, k = 2.4) {
     ctx.fillText(t, cx, y);
   };
   if (kind === 'strip') {
-    ages.forEach((a, i) => text(`${a} years`, 30, 600, 0.85, xs[i], gy + 46));
-    text(sp.name, 40, 600, 0.9, W / 2, gy + 120);
-    text(sp.sci, 30, 400, 0.55, W / 2, gy + 156);
+    ages.forEach((a, i) => text(`${a} years`, big ? 58 : 30, 600, 0.85, xs[i], gy + (big ? 58 : 46)));
+    text(sp.name, big ? 70 : 40, 600, 0.9, W / 2, gy + (big ? 137 : 120));
+    text(sp.sci, big ? 56 : 30, 400, big ? 0.65 : 0.55, W / 2, gy + (big ? 196 : 156));
   } else {
     text(sp.name, 40, 600, 0.9, xs[0], gy + 56);
     text(sp.sci, 30, 400, 0.55, xs[0], gy + 92);
@@ -1181,7 +1240,7 @@ function drawPoster(kind, bare, k = 2.4) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   text('Grow', 130, 600, 0.95, L + 10, T - 20);
-  if (kind === 'strip') text('A tree growth simulator', 40, 400, 0.8, L + 24, T + 100);
+  if (kind === 'strip') text('A tree growth simulator', big ? 76 : 40, 400, 0.8, L + 24, T + 100);
   ctx.globalAlpha = 1;
 
   ctx = keep.ctx;
@@ -1211,12 +1270,11 @@ async function posterMode(kind) {
 // ---------- intro: the growth strip art and a Start button, which fades to the app
 async function showIntro() {
   const intro = $('#intro'), start = $('#start');
-  const app = document.querySelectorAll('header, main, footer');
   introUp = true;
   app.forEach(el => { el.inert = true; });
   // drawn at the size it's shown, as shrinking it makes the fine grid uneven; redrawn if the window changes
   const box = intro.querySelector('.intro-art');
-  const draw = () => box.replaceChildren(drawPoster('strip', true, Math.max(0.1, box.clientWidth * (devicePixelRatio || 1) / 1500)));
+  const draw = () => box.replaceChildren(drawPoster('strip', true, Math.max(0.1, box.clientWidth * (devicePixelRatio || 1) / 1500), UPRIGHT.matches));
   start.onclick = () => {
     if (!introUp) return;
     introUp = false;

@@ -18,14 +18,16 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
 
 ## Look and feel (rules)
 - Everything is pencil on paper: graphite strokes (`INK` #2e2d33) on a paper texture (`PAPER` #f3efe5),
-  handwritten Caveat font (Google Fonts). No colour.
+  handwritten Caveat font (Google Fonts). No colour. (▶ is followed by U+FE0E so iPhones
+  don't show it as a coloured emoji.)
 - Every pencil stroke takes a seed so its wobble is identical every frame (no boiling).
 - HTML controls match: Caveat, hand-drawn borders (the irregular `border-radius`), hatched fill for "on".
 - The scale is **always fixed** during a run (to the tallest selected tree's mature height, also fitted to
-  widths). It is set when the run starts (play or scrub), not while trees are being picked: before the first
+  widths). Columns are equal, but in a run where crown widths would shrink the drawing (mostly phones) wide
+  trees get wider columns (`columnWidths`), which the user accepted as a small hint. It is set when the run starts (play or scrub), not while trees are being picked: before the first
   run it fits every species, and after Reset it stays at the last run's scale until play.
   Don't reveal a tree's full size before it reaches it (no "full size" marks; tooltips show only the
-  Latin name). A label gains "full size" at 97% of the height at its lifespan (`sp.top`), or of
+  Latin name, or how to unlock the picker during a run). A label gains "full size" at 97% of the height at its lifespan (`sp.top`), or of
   `H` with "Let trees die" off.
 
 ## Files
@@ -48,7 +50,7 @@ utils → **species** (`SPECIES` table, `FACTS` hover text) → **growth** (`cur
 `genConifer`, `ENV` crown envelopes) → canvas + paper texture → **pencil strokes** (`pline`, `limb`,
 `scribble`, `tuft`, `weep`, `pcircle`) → **trees** (`drawBroad`, `drawConifer`, `drawPalm`, `drawTree`)
 → **the sheet** (grid, axis, ground, 1.75 m person for scale, `labelLines`/`labelRoom`/`drawLabel`) →
-**state** (`selected`, `buildTrees`, `maxYear`, `targetView`, `render`) → **controls** (picker, play,
+**state** (`selected`, `buildTrees`, `maxYear`, `targetView`, `columnWidths`, `layout`, `render`) → **controls** (picker, play,
 reset, speeds, scrub, "Let trees die", picker lock) → **information panel** → **history text** (`HISTORY` data near the top; `checkHistory`, `placeHistory`,
 `drawHistory` after `render`) → **hover facts** (`updateTip`,
 hit areas in `hits` from `render`) → `frame` → **poster mode** (`drawPoster`) → **intro** (`showIntro`).
@@ -84,10 +86,11 @@ keyboard focus is on a button or checkbox, which it presses instead (mouse click
 **Phones** (`PHONE`: up to 700 px wide or 500 px high). During a run (`body.running`) the picker and the
 subtitle are hidden and labels drop the Latin name, to give the drawing room; Reset brings them back. Before
 a run the header scrolls if it's too tall, so Play stays on screen; on a small phone the
-drawing may have no height at all until play. Sideways (up to 500 px high), a run also hides the title and
+drawing may have no height at all until play (with too little to draw in, it's blank paper). Sideways (up to 500 px high), a run also hides the title and
 fits the controls on one line. Upright, the two checkboxes sit side by side, and "years per second" is grouped
-with its buttons (`.speed-group`). A change of width clears any history fact on screen. The phone query is in
-both `main.js` and `index.html`: keep them the same.
+with its buttons (`.speed-group`). A change of width clears any history fact on screen. Upright, the ? sits beside the title, buttons are
+big enough to tap (44 px; tree buttons 34) and the intro's captions are larger. The phone queries (`PHONE`,
+`UPRIGHT`) are in both `main.js` and `index.html`: keep them the same.
 
 **Labels.** Under each tree: name, Latin name, height, then status ("full size", "† died at N",
 "reached N m", "† would have died at N"). No age per tree. Lines shrink, then wrap, to fit the column;
@@ -116,7 +119,7 @@ one is showing. Scrubbing and Reset clear it. The "Mute history facts" checkbox 
 **Information panel.** ? button (top right) or the `?` key opens "Information & guide" with three tabs:
 Instructions (simple how-to, written in `index.html`; it must never hint at which tree grows
 tallest or lives longest), About (the authors' note, written in `index.html`), References (generated). Esc, ?, ✕ or a click outside
-closes it.
+closes it. While it's open the run is paused (and carries on when it closes) and the app behind is `inert`.
 
 **Intro.** The page opens on the growth strip art (`drawPoster('strip', true)`, drawn live over
 window-filling paper) with a Start button; Start (or Space/Enter) fades it out over 1.2 s to the app and
@@ -130,7 +133,7 @@ grid, the ground, and a full-grown English oak (300 years) or a growth strip (`P
 button sits under the art (not in it). Exports are in `art/`.
 
 **Redrawing.** `frame` runs every frame but redraws the sheet only when `needsDraw` sees a change (year, trees,
-scale, window, "Let trees die") or something still moving, and never behind the intro. Anything new that
+scale, window, "Let trees die") or something still moving, and never behind the intro or information panel. Anything new that
 changes the picture must be added there. Label measurements are kept in `fitted`.
 
 ## Running and testing
