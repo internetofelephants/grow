@@ -318,7 +318,14 @@ function resize() {
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   paper = makePaper(w, h);
 }
-new ResizeObserver(resize).observe(cv);
+new ResizeObserver(() => {
+  if (paper && Math.round(cv.clientWidth * dpr) !== cv.width) clearHistory();   // placed for the old width
+  resize();
+  render(0);
+}).observe(cv);   // resizing blanks the canvas, so redraw at once
+
+// Phones, upright or sideways (index.html's styles use the same query).
+const PHONE = window.matchMedia('(max-width: 700px), (max-height: 500px)');
 
 // ---------- pencil strokes
 // Every stroke takes a seed so its wobble is the same every frame (no boiling).
@@ -678,8 +685,8 @@ function labelLines(sp, st, colW) {
   const yrs = n => Math.floor(n).toLocaleString();
   const lines = [
     { text: sp.name, size: fs, weight: 600, alpha: 0.9 },
-    { text: sp.sci, size: fs - 4, alpha: 0.55 },
   ];
+  if (!(PHONE.matches && pickerLocked())) lines.push({ text: sp.sci, size: fs - 4, alpha: 0.55 });   // no room in a run on a phone
   if (st.alive) {
     lines.push({ text: fmtM(st.h), size: fs - 1, alpha: 0.85 });
     const status = [];
@@ -943,6 +950,7 @@ function syncPickerLock() {
   const locked = pickerLocked();
   if (locked === lockedShown) return;
   lockedShown = locked;
+  document.body.classList.toggle('running', locked);   // on phones this hides the picker
   document.querySelectorAll('#picker button').forEach(b => { b.disabled = locked; });
   $('#picker').title = locked ? 'Press Reset to choose different trees' : '';
 }

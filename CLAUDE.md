@@ -78,6 +78,10 @@ typical mature height.
 Reset clears to 0 years, keeps the selection, unlocks the picker. Play at the end restarts. The year shows
 as "N years". Space toggles play.
 
+**Phones** (`PHONE`: up to 700 px wide or 500 px high). During a run (`body.running`) the picker and the
+subtitle are hidden and labels drop the Latin name, to give the drawing room; Reset brings them back. Before
+a run the header scrolls if it's too tall, so Play stays on screen.
+
 **Labels.** Under each tree: name, Latin name, height, then status ("full size", "† died at N",
 "reached N m", "† would have died at N"). No age per tree. Lines shrink, then wrap, to fit the column;
 the space below the ground (`labelRoom`) is sized for the tallest possible label so the ground never moves.

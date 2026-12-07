@@ -117,6 +117,26 @@
   .panel a { color: var(--ink); text-decoration-color: rgba(46,45,51,.45); text-underline-offset: 2px; }
   .panel a:hover { text-decoration-color: var(--ink); }
   .panel .empty { color: var(--soft); }
+
+  /* phones (PHONE in main.js has the same query): during a run the tree buttons make way for the drawing */
+  @media (max-width: 700px), (max-height: 500px) {
+    header { min-height: 0; overflow-y: auto; }      /* a small screen scrolls the buttons, so Play is never pushed off */
+    header, footer { padding-left: 12px; padding-right: 12px; }
+    footer { flex: none; }
+    body.running #picker, body.running .sub { display: none; }
+    body.running header { overflow: visible; flex: none; }
+  }
+  /* sideways phones: in a run, only the ? stays at the top, and the controls fit one line */
+  @media (max-height: 500px) {
+    body.running header { position: absolute; top: 0; right: 0; z-index: 2; padding: 6px 10px; }
+    body.running h1, body.running footer .lbl, body.running .note { display: none; }
+    body.running footer { padding-top: 2px; padding-bottom: 4px; gap: 4px 10px; }
+    body.running #year { font-size: 24px; min-width: 96px; }
+    body.running input[type=range] { min-width: 60px; }
+    body.running footer button { font-size: 18px; padding: 0 8px 1px; }
+    body.running .check { font-size: 17px; }
+    body.running .checks { gap: 0; }
+  }
 </style>
 </head>
 <body>
@@ -168,7 +188,7 @@
           time up; some trees live for thousands of years.</li>
         <li><strong>Pause</strong> at any time, or drag the slider to move through the years.</li>
         <li><strong>Reset</strong> clears the trees back to seed. Your trees stay chosen, and you can pick
-          different ones. (Trees can't be changed while they're growing, so nothing gives away how big a tree
+          different ones. On a phone the tree buttons are hidden during a run; Reset brings them back. (Trees can't be changed while they're growing, so nothing gives away how big a tree
           gets.)</li>
         <li><strong>Let trees die</strong>: leave it ticked to see each tree die at the end of a typical
           lifespan. Untick it to keep every tree alive, so you can compare them all at full size; a note shows
