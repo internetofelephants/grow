@@ -61,6 +61,22 @@
   .check input:checked::after { opacity: 1; }
   .check input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+  /* the intro: the growth strip art on paper, with a Start button; fades out to the app */
+  #intro {
+    position: fixed; inset: 0; z-index: 20; background: var(--paper); overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    transition: opacity 1.2s ease;
+  }
+  #intro.out { opacity: 0; pointer-events: none; }
+  .intro-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro-art { position: relative; width: min(100vw, calc((100vh - 80px) * 1.5)); aspect-ratio: 3 / 2; }
+  .intro-art { animation: intro-in .8s ease both; }
+  @keyframes intro-in { from { opacity: 0; } }
+  #start { position: relative; font-size: 30px; padding: 2px 34px 4px; }
+  #start:focus-visible { outline: none; border-color: var(--ink); }
+  #start:hover { border-color: var(--ink); background: repeating-linear-gradient(-45deg, rgba(46,45,51,.13) 0 1px, transparent 1px 5px); }
+  body.poster #intro { display: none; }
+
   /* poster mode (?poster=oak or ?poster=strip): only the art and a small bar to save it */
   body.poster header, body.poster main, body.poster footer { display: none; }
   body.poster { align-items: center; justify-content: center; background: #d9d4c8; }
@@ -104,6 +120,10 @@
 </style>
 </head>
 <body>
+<div id="intro">
+  <div class="intro-art" role="img" aria-label="Grow, a tree growth simulator: pencil drawings of an English oak at 20, 60, 100 and 300 years"></div>
+  <button id="start">Start</button>
+</div>
 <header>
   <h1>Grow</h1>
   <span class="sub">A tree growth simulator. Side by side, from seed to maturity. 1 second = 1 year.</span>

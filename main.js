@@ -874,6 +874,7 @@ function drawHistory(dt, g) {
 const $ = s => document.querySelector(s);
 const scrub = $('#scrub'), playBtn = $('#play');
 let msgTimer = 0;
+let introUp = false;                    // the intro is covering the app
 
 function say(text) {
   const m = $('#msg');
@@ -965,6 +966,7 @@ window.addEventListener('pointerup', () => { scrubbing = false; });
 scrub.addEventListener('input', () => { year = +scrub.value; clearHistory(); });
 
 window.addEventListener('keydown', e => {
+  if (introUp) return;                  // Space and Enter press the Start button
   if (!guide.hidden) {
     if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeGuide(); }
     return;
@@ -1055,15 +1057,16 @@ function frame(t) {
 // with the same pencil strokes as the app, and nothing else on the page but a Save button.
 const POSTER_AGES = [20, 60, 100, 300];
 
-function drawPoster(kind) {
-  const W = 1500, H = 1000, k = 2.4;                 // laid out at 1500×1000, drawn at 2.4× for 3600×2400
+// `bare` leaves the paper out (the intro lays the art over paper that fills the window).
+function drawPoster(kind, bare, k = 2.4) {
+  const W = 1500, H = 1000;   // laid out at 1500×1000, drawn at k× (2.4 makes 3600×2400)
   const out = document.createElement('canvas');
-  out.width = W * k; out.height = H * k;
+  out.width = Math.round(W * k); out.height = Math.round(H * k);
   const keep = { ctx, dpr };
   ctx = out.getContext('2d');
   dpr = k;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.drawImage(makePaper(W, H), 0, 0, W, H);
+  if (!bare) ctx.drawImage(makePaper(W, H), 0, 0, W, H);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.strokeStyle = INK; ctx.fillStyle = INK;
 
@@ -1139,11 +1142,42 @@ async function posterMode(kind) {
   document.body.appendChild(bar);
 }
 
+// ---------- intro: the growth strip art and a Start button, which fades to the app
+async function showIntro() {
+  const intro = $('#intro'), start = $('#start');
+  const app = document.querySelectorAll('header, main, footer');
+  introUp = true;
+  app.forEach(el => { el.inert = true; });
+  start.onclick = () => {
+    if (!introUp) return;
+    introUp = false;
+    app.forEach(el => { el.inert = false; });
+    start.blur();
+    intro.classList.add('out');
+    setTimeout(() => intro.remove(), 1300);
+  };
+  start.focus();
+  const bg = makePaper(Math.max(1, innerWidth), Math.max(1, innerHeight));
+  bg.className = 'intro-paper';
+  intro.prepend(bg);
+  try {
+    await Promise.all(['600', '400'].map(w => document.fonts.load(w + ' 40px Caveat')));
+  } catch { /* no web font: draw with the fallback */ }
+  // drawn at the size it's shown, as shrinking it makes the fine grid uneven; redrawn if the window changes
+  const box = intro.querySelector('.intro-art');
+  const draw = () => {
+    if (introUp) box.replaceChildren(drawPoster('strip', true, Math.max(0.1, box.clientWidth * (devicePixelRatio || 1) / 1500)));
+  };
+  draw();
+  window.addEventListener('resize', draw);
+}
+
 const posterKind = new URLSearchParams(location.search).get('poster');
 if (posterKind) posterMode(posterKind === 'strip' ? 'strip' : 'oak');
 else {
   buildPicker();
   buildTrees();
   resize();
+  showIntro();
   requestAnimationFrame(frame);
 }

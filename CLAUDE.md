@@ -107,6 +107,11 @@ Instructions (simple how-to, written in `index.html`; it must never hint at whic
 tallest or lives longest), About (the authors' note, written in `index.html`), References (generated). Esc, ?, ✕ or a click outside
 closes it.
 
+**Intro.** The page opens on the growth strip art (`drawPoster('strip', true)`, drawn live over
+window-filling paper) with a Start button; Start (or Space/Enter) fades it out over 1.2 s to the app and
+removes it. The app behind is `inert` and its keys are off (`introUp`) until then. When testing, click
+`#start` first.
+
 **Poster mode.** `index.html?poster=oak` or `?poster=strip` hides the app and draws 3:2 concept art
 (3600×2400, laid out at 1500×1000 and drawn at 2.4×) with the app's own strokes: "Grow", a quiet 1 m/5 m
 grid, the ground, and a full-grown English oak (300 years) or a growth strip (`POSTER_AGES` 20, 60, 100,
