@@ -1112,6 +1112,7 @@ function drawPoster(kind) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   text('Grow', 130, 600, 0.95, L + 10, T - 20);
+  if (kind === 'strip') text('A tree growth simulator', 40, 400, 0.8, L + 24, T + 100);
   ctx.globalAlpha = 1;
 
   ctx = keep.ctx;
