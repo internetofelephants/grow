@@ -49,7 +49,7 @@ utils → **species** (`SPECIES` table, `FACTS` hover text) → **growth** (`cur
 **state** (`selected`, `buildTrees`, `maxYear`, `targetView`, `render`) → **controls** (picker, play,
 reset, speeds, scrub, "Let trees die", picker lock) → **information panel** → **history text** (`HISTORY` data near the top; `checkHistory`, `placeHistory`,
 `drawHistory` after `render`) → **hover facts** (`updateTip`,
-hit areas in `hits` from `render`) → `frame`.
+hit areas in `hits` from `render`) → `frame` → **poster mode** (`drawPoster`) → **intro** (`showIntro`).
 
 ## Systems
 **Species.** 23 trees. First row (no `group`): coast redwood, giant sequoia, bald cypress, white pine,
@@ -80,7 +80,11 @@ as "N years". Space toggles play.
 
 **Phones** (`PHONE`: up to 700 px wide or 500 px high). During a run (`body.running`) the picker and the
 subtitle are hidden and labels drop the Latin name, to give the drawing room; Reset brings them back. Before
-a run the header scrolls if it's too tall, so Play stays on screen.
+a run the header scrolls if it's too tall, so Play stays on screen; on a small phone the
+drawing may have no height at all until play. Sideways (up to 500 px high), a run also hides the title and
+fits the controls on one line. Upright, the two checkboxes sit side by side, and "years per second" is grouped
+with its buttons (`.speed-group`). A change of width clears any history fact on screen. The phone query is in
+both `main.js` and `index.html`: keep them the same.
 
 **Labels.** Under each tree: name, Latin name, height, then status ("full size", "† died at N",
 "reached N m", "† would have died at N"). No age per tree. Lines shrink, then wrap, to fit the column;
@@ -114,12 +118,12 @@ closes it.
 **Intro.** The page opens on the growth strip art (`drawPoster('strip', true)`, drawn live over
 window-filling paper) with a Start button; Start (or Space/Enter) fades it out over 1.2 s to the app and
 removes it. The app behind is `inert` and its keys are off (`introUp`) until then. When testing, click
-`#start` first.
+`#start` first. It shows the oak full-grown, which the user chose: an exception to not revealing full sizes.
 
 **Poster mode.** `index.html?poster=oak` or `?poster=strip` hides the app and draws 3:2 concept art
 (3600×2400, laid out at 1500×1000 and drawn at 2.4×) with the app's own strokes: "Grow", a quiet 1 m/5 m
 grid, the ground, and a full-grown English oak (300 years) or a growth strip (`POSTER_AGES` 20, 60, 100,
-300 years) with labels. `drawPoster` swaps the global `ctx`/`dpr` to an offscreen canvas. A Save PNG
+300 years) with labels and the subtitle "A tree growth simulator" (strip only). `drawPoster` swaps the global `ctx`/`dpr` to an offscreen canvas. A Save PNG
 button sits under the art (not in it). Exports are in `art/`.
 
 ## Running and testing
