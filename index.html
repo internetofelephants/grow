@@ -70,8 +70,7 @@
   }
   #intro.out { opacity: 0; pointer-events: none; }
   .intro-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .intro-art { position: relative; width: min(100vw, calc((100vh - 80px) * 1.5)); aspect-ratio: 3 / 2; }
-  .intro-art { animation: intro-in .8s ease both; }
+  .intro-art { position: relative; width: min(100vw, calc((100vh - 80px) * 1.5)); aspect-ratio: 3 / 2; animation: intro-in .8s ease both; }
   @keyframes intro-in { from { opacity: 0; } }
   #start { position: relative; font-size: 30px; padding: 2px 34px 4px; }
   #start:focus-visible { outline: none; border-color: var(--ink); }
@@ -117,7 +116,6 @@
   .panel li { margin: 0 0 6px; }
   .panel a { color: var(--ink); text-decoration-color: rgba(46,45,51,.45); text-underline-offset: 2px; }
   .panel a:hover { text-decoration-color: var(--ink); }
-  .panel .empty { color: var(--soft); }
 
   /* phones (PHONE in main.js has the same query): during a run the tree buttons make way for the drawing */
   @media (max-width: 700px), (max-height: 500px) {
@@ -259,7 +257,7 @@
     </div>
   </div>
 </div>
-<!-- the dev server lets the browser cache stale code, so bust it on every load -->
-<script>document.write('<script src="main.js?v=' + Date.now() + '"><\/script>');</script>
+<!-- the dev server lets the browser cache stale code, so there (localhost or an IP address) bust it on every load -->
+<script>document.write('<script src="main.js' + (/^localhost$|^[\d.]+$|^\[|\.local$/.test(location.hostname) ? '?v=' + Date.now() : '') + '"><\/script>');</script>
 </body>
 </html>

@@ -167,7 +167,7 @@ function historyText(ago) {
   const f = facts[Math.floor(Math.random() * facts.length)];
   if (Array.isArray(f)) {
     const n = THIS_YEAR - f[0];
-    return { when: `${n.toLocaleString()} year${n === 1 ? '' : 's'} ago,`, what: f[1] + '.' };
+    return { when: `${n.toLocaleString()} years ago,`, what: f[1] + '.' };
   }
   return { when: `About ${ago.toLocaleString()} years ago,`, what: f + '.' };
 }
@@ -255,10 +255,10 @@ function genBroad(sp) {
   const fx = (sp.CW / 2 - R) / mx, fy = (sp.H - Ry) / my;
   for (const s of segs) { s.x1 *= fx; s.x2 *= fx; s.y1 *= fy; s.y2 *= fy; }
   for (const t of tips) { t.x *= fx; t.y *= fy; }
-  // Most leaf clusters bunch near the trunk; spread them outward (|x|^p, p < 1, keeps the outer edge
+  // Most leaf clusters bunch near the trunk; spread them outward (|x|^0.8 keeps the outer edge
   // and the trunk in place) so the crown reads as wide as it really is.
-  const p = P.spreadOut ?? 0.8, edge = sp.CW / 2 - R;
-  const out = x => Math.sign(x) * edge * Math.pow(Math.min(1, Math.abs(x) / edge), p);
+  const edge = sp.CW / 2 - R;
+  const out = x => Math.sign(x) * edge * Math.pow(Math.min(1, Math.abs(x) / edge), 0.8);
   for (const s of segs) { s.x1 = out(s.x1); s.x2 = out(s.x2); }
   for (const t of tips) t.x = out(t.x);
   return { segs, tips, R, Ry };
@@ -324,6 +324,8 @@ function resize() {
   paper = makePaper(w, h);
 }
 new ResizeObserver(() => {
+  if (paper && dpr === (window.devicePixelRatio || 1) && cv.width === Math.round(cv.clientWidth * dpr)
+    && cv.height === Math.round(cv.clientHeight * dpr)) return;                  // already this size
   if (paper && Math.round(cv.clientWidth * dpr) !== cv.width) clearHistory();   // placed for the old width
   resize();
   render(0);
@@ -693,6 +695,18 @@ function drawPerson(x, gy, pxm) {
   pline(x, sh, x + h * 0.1, gy - h * 0.52, 56, lw, a, 1);
 }
 
+// Break text at spaces into rows no wider than maxW, in the current font.
+function wrap(text, maxW) {
+  const rows = [];
+  let row = '';
+  for (const word of text.split(' ')) {
+    const test = row ? row + ' ' + word : word;
+    if (row && ctx.measureText(test).width > maxW) { rows.push(row); row = word; } else row = test;
+  }
+  rows.push(row);
+  return rows;
+}
+
 // Label lines for one tree: name, Latin name, height, then its status.
 // Each line shrinks to fit the column and, if it still doesn't fit, wraps.
 function labelLines(sp, st, colW) {
@@ -712,22 +726,24 @@ function labelLines(sp, st, colW) {
     lines.push({ text: `† died at ${yrs(sp.life)}`, size: fs - 1, alpha: 0.85 });
     lines.push({ text: `reached ${fmtM(st.h)}`, size: fs - 3, alpha: 0.6 });
   }
-  const maxW = colW - 8, out = [];
-  for (const ln of lines) {
-    const font = sz => `${ln.weight || 400} ${sz}px Caveat, cursive`;
-    let size = ln.size;
+  return lines.flatMap(ln => fitLine(ln, colW - 8));
+}
+
+// One label line shrunk, then wrapped, to fit. Measuring text is slow and a label rarely changes from one
+// frame to the next, so the results are kept (until the web font arrives: see `fitted.clear`).
+const fitted = new Map();
+function fitLine({ text, size, weight = 400, alpha }, maxW) {
+  const key = `${text}|${size}|${weight}|${alpha}|${maxW}`;
+  let rows = fitted.get(key);
+  if (!rows) {
+    const font = sz => `${weight} ${sz}px Caveat, cursive`;
     ctx.font = font(size);
-    while (size > 12 && ctx.measureText(ln.text).width > maxW) ctx.font = font(--size);
-    // still too wide: wrap at spaces
-    let row = '';
-    for (const word of ln.text.split(' ')) {
-      const test = row ? row + ' ' + word : word;
-      if (row && ctx.measureText(test).width > maxW) { out.push({ text: row, font: font(size), size, alpha: ln.alpha }); row = word; }
-      else row = test;
-    }
-    out.push({ text: row, font: font(size), size, alpha: ln.alpha });
+    while (size > 12 && ctx.measureText(text).width > maxW) ctx.font = font(--size);
+    rows = wrap(text, maxW).map(row => ({ text: row, font: font(size), size, alpha }));
+    if (fitted.size > 1000) fitted.clear();
+    fitted.set(key, rows);
   }
-  return out;
+  return rows;
 }
 
 const labelHeight = lines => lines.reduce((sum, ln) => sum + ln.size * 1.05 + 2, 6);
@@ -762,7 +778,7 @@ let selected = [];                      // ids of the picked trees; none to star
 let trees = [];
 let letDie = true;
 let year = 0, playing = false, speed = 1, lastT = 0, scrubbing = false;
-const view = { h: 0 };
+const view = { h: 0, settled: false };
 let hits = [];                          // each tree's hover area on screen, set by render()
 
 function buildTrees() {
@@ -796,6 +812,8 @@ function render(dt) {
   const states = trees.map(tr => stateAt(tr.sp, year));
   const target = pickerLocked() || !view.h ? targetView(colW, plotH) : view.h;   // between runs the scale stays put
   view.h = view.h ? view.h + (target - view.h) * (1 - Math.exp(-dt * 4)) : target;
+  if (Math.abs(target - view.h) < target * 1e-4) view.h = target;   // close enough: the scale has settled
+  view.settled = view.h === target;
   const pxm = plotH / view.h;
 
   ctx.lineCap = 'round';
@@ -829,7 +847,7 @@ function checkHistory() {
 }
 function clearHistory() { hist = null; histPending = 0; histPrev = year; }
 
-// Lay the text out in the biggest free spot above the ground that no tree reaches before it fades.
+// Lay the text out, as big as fits, in the top-most free spot that no tree reaches before it fades.
 function placeHistory(text, g) {
   const later = year + (HIST_IN + histHold() + HIST_OUT) * speed, pad = 10;
   const boxes = trees.map((tr, i) => {
@@ -846,15 +864,10 @@ function placeHistory(text, g) {
     // a block ("25 years ago," then the fact) at a few widths, then the whole thing as one line,
     // which can run along the strip of sky above the tallest tree
     for (const [maxW, inline] of [[380, 0], [300, 0], [230, 0], [170, 0], [120, 0], [90, 0], [full, 1]]) {
-      const words = (inline ? text.when + ' ' + text.what : text.what).split(' ');
+      const words = inline ? text.when + ' ' + text.what : text.what;
       const lines = inline ? [] : [{ text: text.when, weight: 600 }];
       ctx.font = `400 ${size}px Caveat, cursive`;
-      let row = '';
-      for (const word of words) {
-        const test = row ? row + ' ' + word : word;
-        if (row && ctx.measureText(test).width > maxW) { lines.push({ text: row, weight: 400 }); row = word; } else row = test;
-      }
-      lines.push({ text: row, weight: 400 });
+      for (const row of wrap(words, maxW)) lines.push({ text: row, weight: 400 });
       const w = Math.max(...lines.map(l => { ctx.font = `${l.weight} ${size}px Caveat, cursive`; return ctx.measureText(l.text).width; }));
       const lh = size * 1.1, h = lh * lines.length;
       if (w > full) continue;
@@ -1049,6 +1062,7 @@ const tip = $('#tip'), tipName = tip.querySelector('b'), tipText = tip.querySele
 let pointer = null, tipFor = null;
 
 function updateTip() {
+  if (!pointer && !tipFor) return;
   const r = cv.getBoundingClientRect();
   const x = pointer && pointer.x - r.left, y = pointer && pointer.y - r.top;
   const h = pointer && hits.find(h => x >= h.x0 && x < h.x1 && y >= h.y0 && y <= h.y1);
@@ -1073,6 +1087,18 @@ cv.addEventListener('pointerdown', e => { pointer = { x: e.clientX, y: e.clientY
 cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pointer = null; });
 window.addEventListener('pointerdown', e => { if (e.target !== cv) pointer = null; });   // a tap elsewhere hides it
 
+// The sheet is redrawn only when something on it has changed (or is still moving: the scale, a history fact).
+let drawn = [];                         // what the last drawing showed
+function needsDraw() {
+  if (introUp) return false;            // the intro covers it
+  const now = [year, letDie, trees, view.h, pickerLocked(), PHONE.matches, paper, hist];
+  if (view.settled && !hist && !histPending && now.every((v, i) => v === drawn[i])) return false;
+  drawn = now;
+  return true;
+}
+document.fonts.addEventListener('loadingdone', () => { fitted.clear(); drawn = []; });   // redo text in the web font
+
+let yearShown = -1;
 function frame(t) {
   const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0;
   lastT = t;
@@ -1081,12 +1107,15 @@ function frame(t) {
     if (year >= maxYear()) { year = maxYear(); setPlaying(false); }
   }
   checkHistory();
-  render(dt);
+  if (needsDraw()) render(dt);
   updateTip();                          // trees grow under a still pointer, so check every frame
   const y = Math.floor(year);
-  $('#year').textContent = `${y.toLocaleString()} year${y === 1 ? '' : 's'}`;
+  if (y !== yearShown) {
+    yearShown = y;
+    $('#year').textContent = `${y.toLocaleString()} year${y === 1 ? '' : 's'}`;
+  }
   syncPickerLock();
-  if (!scrubbing) scrub.value = year;
+  if (!scrubbing && +scrub.value !== Math.round(year)) scrub.value = year;
   requestAnimationFrame(frame);
 }
 
@@ -1185,9 +1214,13 @@ async function showIntro() {
   const app = document.querySelectorAll('header, main, footer');
   introUp = true;
   app.forEach(el => { el.inert = true; });
+  // drawn at the size it's shown, as shrinking it makes the fine grid uneven; redrawn if the window changes
+  const box = intro.querySelector('.intro-art');
+  const draw = () => box.replaceChildren(drawPoster('strip', true, Math.max(0.1, box.clientWidth * (devicePixelRatio || 1) / 1500)));
   start.onclick = () => {
     if (!introUp) return;
     introUp = false;
+    window.removeEventListener('resize', draw);          // so the art's big canvases can be freed
     app.forEach(el => { el.inert = false; });
     start.blur();
     intro.classList.add('out');
@@ -1200,11 +1233,7 @@ async function showIntro() {
   try {
     await Promise.all(['600', '400'].map(w => document.fonts.load(w + ' 40px Caveat')));
   } catch { /* no web font: draw with the fallback */ }
-  // drawn at the size it's shown, as shrinking it makes the fine grid uneven; redrawn if the window changes
-  const box = intro.querySelector('.intro-art');
-  const draw = () => {
-    if (introUp) box.replaceChildren(drawPoster('strip', true, Math.max(0.1, box.clientWidth * (devicePixelRatio || 1) / 1500)));
-  };
+  if (!introUp) return;                 // started before the font came
   draw();
   window.addEventListener('resize', draw);
 }

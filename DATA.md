@@ -6,7 +6,7 @@ and every value is **typical, not a record**.
 ## How the numbers are used
 - **Height** follows `H · (1 − e^(−k·age))^c`. `t50` (age at half height) and `c` (shape) are
   **fitted to published heights at known ages** (listed per tree below).
-- **Crown width** follows the same kind of curve, 10% slower. **Trunk diameter** grows slowly all
+- **Crown width** follows the same kind of curve (shape `c` fixed at 1.2), 10% slower. **Trunk diameter** grows slowly all
   its life (fitted to data for giant sequoia; otherwise its half-way age is the shorter of
   4 × t50 or 30% of the lifespan).
 - **Mature height** (`H`) is where the curve levels off. Some trees reach their typical lifespan still

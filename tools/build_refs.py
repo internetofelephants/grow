@@ -22,7 +22,8 @@ def inline(text):
         label, url = m.group(1), m.group(2)
         if not re.match(r'https?://', url):          # repo-relative files (e.g. DATA.md) point at GitHub
             url = REPO + url
-        return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{label}</a>'
+        url = url.replace('"', '&quot;')              # & < > are already escaped above
+        return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
 
     text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)

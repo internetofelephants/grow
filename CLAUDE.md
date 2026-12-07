@@ -29,8 +29,9 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
   `H` with "Let trees die" off.
 
 ## Files
-- `index.html`: page, styles, controls, and the information panel markup. Loads `main.js?v=<timestamp>`
-  via `document.write` because the dev server lets the browser cache stale code.
+- `index.html`: page, styles, controls, and the information panel markup. Loads `main.js` via
+  `document.write`, adding `?v=<timestamp>` on localhost or an IP address, where the dev server lets the browser cache
+  stale code.
 - `main.js`: everything else (no build step).
 - `DATA.md`: every tree's numbers, how they were fitted, sources and confidence.
 - `REFERENCES.md`: the reference list. **Source of truth for the References tab**: after editing it run
@@ -64,7 +65,7 @@ replace in place or append.
 
 **Growth.** Height = `H · curve(age, t50, c)` (Chapman-Richards: `(1 − e^(−k·age))^c`, `k` from `t50`).
 `t50` and `c` are **fitted to published heights at known ages** (see DATA.md; fits were done with small
-node scripts minimising relative error). Crown width uses the same curve 10% slower (palms: full width
+node scripts minimising relative error). Crown width uses the same kind of curve (shape fixed at 1.2), 10% slower (palms: full width
 by ~year 6). Trunk: `dt50/dc` if given, else half-way at min(4·t50, 0.3·life); palms don't thicken.
 Last 15% of life: foliage thins and some branches are lost, each with everything growing from it (decline). European trees' curves come from German yield tables
 (ForestElementsR package); the yield-table site class chosen is the one heading for the EU atlas's
@@ -94,7 +95,7 @@ the space below the ground (`labelRoom`) is sized for the tallest possible label
 
 **Drawing.** Broadleaves: a main axis with laterals shaped by an envelope, recursive sub-branches, leaf
 clusters at tips (`cloud` scribbles, `tuft` needle bursts, `weep` hanging strands); x is spread outward
-(`spreadOut`, default 0.8) so foliage fills the crown. Options: `sparse` (skip some clusters), `ink`
+(|x|^0.8) so foliage fills the crown. Options: `sparse` (skip some clusters), `ink`
 (lighter foliage), `tuftN`, `fruit` (apple), `flare` (buttressed base: bald cypress, teak). Conifers:
 whorls of branches with needle ticks; old trees shed lower branches (`lift`) and branch length is scaled
 over the living crown (`reach`) so they keep full width. Palm: curved ringed trunk, arching fronds (resting on the
@@ -127,6 +128,10 @@ removes it. The app behind is `inert` and its keys are off (`introUp`) until the
 grid, the ground, and a full-grown English oak (300 years) or a growth strip (`POSTER_AGES` 20, 60, 100,
 300 years) with labels and the subtitle "A tree growth simulator" (strip only). `drawPoster` swaps the global `ctx`/`dpr` to an offscreen canvas. A Save PNG
 button sits under the art (not in it). Exports are in `art/`.
+
+**Redrawing.** `frame` runs every frame but redraws the sheet only when `needsDraw` sees a change (year, trees,
+scale, window, "Let trees die") or something still moving, and never behind the intro. Anything new that
+changes the picture must be added there. Label measurements are kept in `fitted`.
 
 ## Running and testing
 - Start the preview with `preview_start` name `trees-dev`, or open `index.html` in a browser
