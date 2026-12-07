@@ -736,7 +736,7 @@ function drawLabel(tr, st, cx, gy, colW) {
 }
 
 // ---------- state
-let selected = ['redwood', 'ash', 'oak', 'birch', 'poplar'];
+let selected = [];                      // ids of the picked trees; none to start with
 let trees = [];
 let letDie = true;
 let year = 0, playing = false, speed = 1, lastT = 0, scrubbing = false;
@@ -747,8 +747,11 @@ function buildTrees() {
   trees = SPECIES.filter(sp => selected.includes(sp.id)).map(sp => ({ sp, sk: skeleton(sp), seed: sp.seed }));
   scrub.max = maxYear();
   if (year > maxYear()) year = maxYear();
+  // nothing to play or scrub until a tree is picked
+  playBtn.disabled = scrub.disabled = !trees.length;
+  playBtn.title = trees.length ? '' : 'Pick at least 1 tree first';
 }
-const maxYear = () => Math.max(...trees.map(t => t.sp.life)) + 20;
+const maxYear = () => (trees.length ? Math.max(...trees.map(t => t.sp.life)) + 20 : 100);
 
 // Fits the scale to the chosen trees. Only used during a run (see render), so choosing trees
 // doesn't give away how big they get; before the first run the scale fits every species.
@@ -765,9 +768,9 @@ function render(dt) {
   ctx.globalAlpha = 1;
   ctx.drawImage(paper, 0, 0, W, H);
   const L = 58, R = 16, T = 26;
-  const x0 = L + 34, colW = (W - R - x0) / trees.length;
+  const x0 = L + 34, colW = (W - R - x0) / (trees.length || 5);   // no trees yet: lay out as for 5
   const B = Math.max(70, labelRoom(colW));
-  const gy = H - B, plotH = gy - T;
+  const gy = H - B, plotH = Math.max(20, gy - T);   // never 0 or less, or drawGrid wouldn't end
   const states = trees.map(tr => stateAt(tr.sp, year));
   const target = pickerLocked() || !view.h ? targetView(colW, plotH) : view.h;   // between runs the scale stays put
   view.h = view.h ? view.h + (target - view.h) * (1 - Math.exp(-dt * 4)) : target;
@@ -909,7 +912,6 @@ function refreshPicker() {
 function toggle(id) {
   if (pickerLocked()) return;
   if (selected.includes(id)) {
-    if (selected.length <= 1) return say('keep at least 1');
     selected = selected.filter(s => s !== id);
   } else {
     if (selected.length >= 5) return say('5 at most: take one away first');

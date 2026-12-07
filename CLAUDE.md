@@ -73,7 +73,7 @@ typical mature height.
 (no decay or falling: no snag data). Off: trees keep growing in full leaf past their lifespan, labelled
 "† would have died at N". A run ends 20 years after the longest-lived selected tree dies.
 
-**Run flow.** Pick 1–5 trees. Once a run starts (`playing || year > 0`), the picker is locked
+**Run flow.** No trees are picked at first; Play and the year slider are disabled while none are. Pick 1–5 trees. Once a run starts (`playing || year > 0`), the picker is locked
 (`pickerLocked`, `syncPickerLock`) so a newly picked tree can't appear fully grown and give things away.
 Reset clears to 0 years, keeps the selection, unlocks the picker. Play at the end restarts. The year shows
 as "N years". Space toggles play.
@@ -100,7 +100,7 @@ mention height or lifespan or hint at which tree ends up biggest or oldest; each
 current year using each fact's real year) or "About 500 years ago, ...". It's placed in the top-most free
 spot that no tree will reach before it fades (trees' size when it will have faded), shrinking or running as
 one line along the sky if needed; if nothing fits it's skipped. Only the latest passed marker waits while
-one is showing. Scrubbing and Reset clear it. The "Mute history" checkbox (under "Let trees die", default off) turns it off. Facts were checked against Wikipedia (not in References).
+one is showing. Scrubbing and Reset clear it. The "Mute history facts" checkbox (under "Let trees die", default off) turns it off. Facts were checked against Wikipedia (not in References).
 
 **Information panel.** ? button (top right) or the `?` key opens "Information & guide" with three tabs:
 Instructions (simple how-to, written in `index.html`; it must never hint at which tree grows
