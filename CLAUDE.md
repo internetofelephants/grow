@@ -21,6 +21,8 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
   handwritten Caveat font (Google Fonts). No colour. (▶ is followed by U+FE0E so iPhones
   don't show it as a coloured emoji.)
 - Every pencil stroke takes a seed so its wobble is identical every frame (no boiling).
+- Controls, their labels and tooltips are in lower case (play, let trees die); tree names, headings and full
+  sentences keep their capitals. Units are metric. Say "Latin name", not "scientific name".
 - HTML controls match: Caveat, hand-drawn borders (the irregular `border-radius`), hatched fill for "on".
 - The scale is **always fixed** during a run (to the tallest selected tree's mature height, also fitted to
   widths). Columns are equal, but in a run where crown widths would shrink the drawing (mostly phones) wide
@@ -87,7 +89,7 @@ keyboard focus is on a button or checkbox, which it presses instead (mouse click
 subtitle are hidden and labels drop the Latin name, to give the drawing room; Reset brings them back. Before
 a run the header scrolls if it's too tall, so Play stays on screen; on a small phone the
 drawing may have no height at all until play (with too little to draw in, it's blank paper). Sideways (up to 500 px high), a run also hides the title and
-fits the controls on one line. Upright, the two checkboxes sit side by side, and "years per second" is grouped
+fits the controls on one line. Upright, the two checkboxes sit side by side, and "speed:" is grouped
 with its buttons (`.speed-group`). A change of width clears any history fact on screen. Upright, the ? sits beside the title, buttons are
 big enough to tap (44 px; tree buttons 34) and the intro's captions are larger. The phone queries (`PHONE`,
 `UPRIGHT`) are in both `main.js` and `index.html`: keep them the same.
@@ -110,7 +112,7 @@ mention height or lifespan or hint at which tree ends up biggest or oldest; each
 ("Tidbits"). The card is rechecked every frame, since trees grow under a still pointer.
 
 **History timeline.** While playing, each time the run passes a marker (every 25 years to 400, then every
-100 to 3,000) one of its 4 facts, picked at random, fades in (0.8 s), stays 4 s (3 s at 5×) and fades out (0.8 s): "25 years ago, ..." (counted from the
+100 to 3,000; the dated ones up to 400 come up at their true age, so a year later each year after 2026) one of its 4 facts, picked at random, fades in (0.8 s), stays 4 s (3 s at 5×) and fades out (0.8 s): "25 years ago, ..." (counted from the
 current year using each fact's real year) or "About 500 years ago, ...". It's placed in the top-most free
 spot that no tree will reach before it fades (trees' size when it will have faded), shrinking or running as
 one line along the sky if needed; if nothing fits it's skipped. Only the latest passed marker waits while

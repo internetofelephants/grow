@@ -95,7 +95,7 @@ const FACTS = {
   oak: "In the UK, oaks support more than 2,300 other species. Its acorns hang on long stalks, which gives it its other name, pedunculate oak. Jays hide acorns to eat later, and the ones they forget grow into new oaks.",
   maple: "It takes about 40 litres of sap to make one litre of maple syrup. In dry spells its deep roots draw up water at night and release it into the dry topsoil, where shallow-rooted neighbours can use it. Its autumn leaves range from yellow through orange to red.",
   birch: "Its thin white bark peels in paper-like layers. The bark is oily, waterproof and tough, and Indigenous peoples such as the Wabanaki have long used it to make canoes, containers and wigwams.",
-  poplar: "Every Lombardy poplar is a clone of one male tree selected in Lombardy, northern Italy, in the 1600s. Because they're all male, they make no seeds and are grown from cuttings. Its narrow shape comes from branches that grow almost parallel to the trunk.",
+  poplar: "Every Lombardy poplar is a clone of one male tree selected in Lombardy, northern Italy, in the 1600s. Because they're all male, they make no seeds and are grown from cuttings. Their narrow shape comes from branches that grow almost parallel to the trunk.",
   willow: "Its Latin name, babylonica, is a mistake: Linnaeus thought it was the willow of Psalm 137, \"by the rivers of Babylon\", but it comes from China, and the trees of Babylon were Euphrates poplars. Willow bark contains salicin, a compound related to aspirin.",
   palm: "A palm has no growth layer under its bark, so its trunk stops thickening while it's young. Every leaf comes from a single bud at the top, and if that bud dies, the palm dies. Austronesian sailors carried coconuts from the Philippines to the Americas over 2,000 years ago.",
   apple: "Its wild ancestor, Malus sieversii, still grows in southern Kazakhstan. Apples don't grow true from seed: plant a Red Delicious pip and you won't get Red Delicious. So every named variety is grafted, with buds of one tree joined onto the roots of another.",
@@ -107,24 +107,24 @@ const FACTS = {
   larch: "Europe's only conifer that loses its needles: they turn yellow in autumn and fall. Its tough, durable wood is still used in some Alpine villages to make alphorns, wooden horns 3–4 m long. Its seed cones can stay on the tree for up to 10 years.",
   silverbirch: "Its light, winged seeds are carried far on the wind, so it's quick to move into open ground. In early spring its rising sap was commonly tapped in Eastern Europe, to drink fresh, ferment into birch wine or boil into syrup. Finland voted it the national tree in 1988.",
   alder: "Bacteria in its roots fix nitrogen from the air, enriching the wet soils it grows in. Its wood lasts a long time under water and has been used for jetties and underwater supports, for example in Venice. Its young buds are sticky, which gives it the Latin name glutinosa.",
-  euash: "Since the 1990s a fungal disease, ash dieback, has spread across Europe, and in many countries it has killed most of the ash trees. Its strong, flexible wood is still used for tool handles and sports equipment. In Norse myth, Yggdrasil, the tree at the centre of the cosmos, is an ash.",
+  euash: "Since the 1990s a fungal disease, ash dieback, has spread across Europe, and in many countries it has killed most of the ash trees. The tree's strong, flexible wood is still used for tool handles and sports equipment. In Norse myth, Yggdrasil, the tree at the centre of the cosmos, is an ash.",
   kauri: "It sheds its bark in flakes, which stops vines and other plants from taking hold, and drops its lower branches as it grows, leaving a clean trunk. Its resin, dug up as \"kauri gum\", was prized for varnish and fuelled a gum-digging industry in New Zealand. Today it is threatened by kauri dieback disease.",
   parana: "It isn't a true pine but an araucaria, a relative of the monkey puzzle tree. Its seeds, pinhão, are a popular winter snack in southern Brazil, and are spread by animals, especially the azure jay. Logging and farming have destroyed about 97% of its habitat, and it is critically endangered.",
 };
 
 // ---------- history: as a run passes each marker, one of its facts fades in ("25 years ago, ...").
-// Markers every 25 years up to 400, then every 100 (eras, "About N years ago"). Exact facts carry their
-// year, so "N years ago" is counted from today. Each was checked; the reviewed list is in HISTORY.md.
+// Markers every 25 years up to 400 (as of 2026), then every 100 (eras, "About N years ago"). Exact facts carry
+// their year, so "N years ago" is counted from today. Each was checked; the reviewed list is in HISTORY.md.
 const HISTORY = [
   [25, [[2001, 'Wikipedia went online'], [2001, 'Apple released the first iPod'], [2001, "Studio Ghibli's Spirited Away opened in Japan"], [2001, 'Beijing won the vote to host the 2008 Olympics']]],
-  [50, [[1976, 'Apple Computer was founded'], [1976, "Nadia Comăneci, aged 14, scored gymnastics' first perfect 10 at the Montreal Olympics"], [1976, 'the Soweto uprising against apartheid began in South Africa'], [1976, 'Concorde began flying passengers faster than sound']]],
+  [50, [[1976, 'Apple Computer was founded'], [1976, "Nadia Comăneci, aged 14, became the first woman to score a perfect 10 in Olympic gymnastics"], [1976, 'the Soweto uprising against apartheid began in South Africa'], [1976, 'Concorde began flying passengers faster than sound']]],
   [75, [[1951, 'the first Asian Games opened in New Delhi'], [1951, 'Libya became an independent country'], [1951, "Kurosawa's Rashomon won the top prize at the Venice Film Festival"], [1951, 'UNIVAC I, one of the first commercial computers, went to work for the US Census Bureau']]],
   [100, [[1926, 'John Logie Baird gave the first public demonstration of television'], [1926, 'Hirohito became emperor of Japan'], [1926, 'Gertrude Ederle became the first woman to swim the English Channel'], [1926, 'Robert Goddard launched the first liquid-fuelled rocket']]],
   [125, [[1901, 'the first Nobel Prizes were awarded'], [1901, "Australia's colonies joined to become one country"], [1901, 'Marconi received the first radio signal sent across the Atlantic'], [1901, 'the Boxer Protocol was signed, ending the Boxer Rebellion in China']]],
   [150, [[1876, 'Alexander Graham Bell patented the telephone'], [1876, 'Lakota and Cheyenne warriors defeated Custer at the Little Bighorn'], [1876, "baseball's National League was founded"], [1876, 'the Ottoman Empire adopted its first constitution']]],
   [175, [[1851, 'Moby-Dick was published'], [1851, 'the Taiping Rebellion began in China'], [1851, "Australia's first gold rush began"], [1851, "the yacht America won the race that became the America's Cup"]]],
   [200, [[1826, 'Thomas Jefferson and John Adams both died on the 4th of July'], [1826, 'the Ottoman sultan crushed the Janissaries, his own elite troops'], [1826, 'the Treaty of Yandabo ended the first Anglo-Burmese war'], [1826, 'Simón Bolívar gathered the new Latin American republics at the Congress of Panama']]],
-  [225, [[1801, 'Ranjit Singh became Maharaja of the Punjab'], [1801, 'Joseph Jacquard showed his punch-card loom, an ancestor of the computer'], [1801, 'Toussaint Louverture gave Saint-Domingue, soon to be Haiti, a constitution'], [1801, 'Giuseppe Piazzi discovered Ceres, the first known asteroid']]],
+  [225, [[1801, 'Ranjit Singh became Maharaja of the Punjab'], [1801, 'Joseph Jacquard, whose later punch-card loom was an ancestor of the computer, showed an early loom in Paris'], [1801, 'Toussaint Louverture gave Saint-Domingue, soon to be Haiti, a constitution'], [1801, 'Giuseppe Piazzi discovered Ceres, the first known asteroid']]],
   [250, [[1776, 'the American colonies declared independence'], [1776, 'Adam Smith published The Wealth of Nations'], [1776, 'Spain created the Viceroyalty of the Río de la Plata in South America'], [1776, 'Ueda Akinari published the Japanese ghost stories Ugetsu Monogatari']]],
   [275, [[1751, "the first volume of Diderot's Encyclopédie appeared"], [1751, 'Benjamin Franklin published his experiments with electricity'], [1751, "China's Qianlong Emperor visited Nanjing on his first grand tour of the south"], [1751, 'Carl Linnaeus, who gave plants their two-part Latin names, published Philosophia Botanica']]],
   [300, [[1726, "Gulliver's Travels was published"], [1726, 'Montevideo was founded'], [1726, 'Isaac Newton told a friend how a falling apple set him thinking about gravity'], [1726, 'China printed the largest encyclopedia of its kind ever made: 800,000 pages, in copper movable type']]],
@@ -159,16 +159,16 @@ const HISTORY = [
   [2900, ['the Phoenicians were about to found Carthage', 'King Ashurnasirpal II of Assyria built a new capital at Nimrud', 'the temple of Chavín de Huántar was a great religious centre in Peru', 'the kingdom of Israel had just split in two']],
   [3000, ['the Phoenician alphabet, ancestor of the Greek, Latin, Hebrew and Arabic alphabets, was spreading', 'the Zhou dynasty ruled China', 'the Lapita people were settling Fiji, Tonga and Samoa', 'King Solomon was said to rule Israel']],
 ];
+// Dated facts come up at their true age (all of a marker's are from the same year): next year, the facts for
+// 25 years ago come up at 26.
 const THIS_YEAR = new Date().getFullYear();
+for (const m of HISTORY) if (Array.isArray(m[1][0])) m[0] = THIS_YEAR - m[1][0][0];
 
 // The text for one marker, picked at random: "25 years ago, Wikipedia went online."
 function historyText(ago) {
   const facts = HISTORY.find(m => m[0] === ago)[1];
   const f = facts[Math.floor(Math.random() * facts.length)];
-  if (Array.isArray(f)) {
-    const n = THIS_YEAR - f[0];
-    return { when: `${n.toLocaleString()} years ago,`, what: f[1] + '.' };
-  }
+  if (Array.isArray(f)) return { when: `${ago.toLocaleString()} years ago,`, what: f[1] + '.' };
   return { when: `About ${ago.toLocaleString()} years ago,`, what: f + '.' };
 }
 
@@ -789,7 +789,7 @@ function buildTrees() {
   if (year > maxYear()) year = maxYear();
   // nothing to play or scrub until a tree is picked
   playBtn.disabled = scrub.disabled = !trees.length;
-  playBtn.title = trees.length ? '' : 'Pick at least 1 tree first';
+  playBtn.title = trees.length ? '' : 'pick at least 1 tree first';
 }
 const maxYear = () => (trees.length ? Math.max(...trees.map(t => t.sp.life)) + 20 : 100);
 
@@ -1034,7 +1034,7 @@ function syncPickerLock() {
   if (locked === lockedShown) return;
   lockedShown = locked;
   document.body.classList.toggle('running', locked);   // on phones this hides the picker
-  const why = 'Press Reset to choose different trees';
+  const why = 'press reset to choose different trees';
   for (const sp of SPECIES) {
     const b = $(`#picker [data-id=${sp.id}]`);
     b.disabled = locked;
@@ -1045,12 +1045,14 @@ function syncPickerLock() {
 }
 
 const SPEEDS = [1, 5, 20];
+const rate = s => `1 second = ${s} year${s > 1 ? 's' : ''}`;
 for (const s of SPEEDS) {
   const b = document.createElement('button');
   b.textContent = s + '×';
-  b.title = `1 second = ${s} year${s > 1 ? 's' : ''}`;
+  b.title = rate(s);
   b.onclick = () => {
     speed = s;
+    $('#rate').textContent = rate(s);     // in the line under the title
     document.querySelectorAll('#speeds button').forEach(x => x.classList.toggle('on', x === b));
     dropFocus(b);
   };
@@ -1257,7 +1259,7 @@ async function posterMode(kind) {
   document.body.appendChild(art);
   const bar = document.createElement('div');
   bar.className = 'poster-bar';
-  bar.innerHTML = `<a href="?poster=oak">oak</a><a href="?poster=strip">growth strip</a><button>Save PNG</button>`;
+  bar.innerHTML = `<a href="?poster=oak">oak</a><a href="?poster=strip">growth strip</a><button>save PNG</button>`;
   bar.querySelector('button').onclick = () => {
     const a = document.createElement('a');
     a.download = `grow-${kind}.png`;

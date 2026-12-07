@@ -47,7 +47,7 @@ for (const sp of SPECIES) {
     if (Math.abs(r[k].value - sp[k]) > 1e-9) { console.warn(`! ${sp.name} ${k}: main.js ${sp[k]}, DATA.md ${r[k].value}`); warnings++; }
   }
   out.push([
-    sp.name, sp.sci, sp.group === 'more' ? 'second (other countries)' : 'first',
+    sp.name, sp.sci, sp.group === 'more' ? 'second' : 'first',
     sp.H, r.H.conf, sp.CW, r.CW.conf, sp.D, r.D.conf, sp.life, r.life.conf,
     topOf(sp).toFixed(1),
     sp.t50, sp.c, sp.dt50 ?? 'default', sp.dc ?? 'default', r.fit,

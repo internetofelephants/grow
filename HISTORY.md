@@ -2,8 +2,8 @@
 
 As a run passes each marker, one of its four facts is picked at random and fades in above the trees,
 e.g. "25 years ago, Wikipedia went online." Markers come every 25 years up to 400, then every 100 years
-up to 3,000. Exact facts carry their year, so "N years ago" is counted from the current year (in 2027 the
-Wikipedia fact says 26 years ago). From 500 years on the text says "About N years ago" and the facts are eras.
+up to 3,000. Exact facts carry their year and come up at their true age, counted from the current year (in 2027
+the Wikipedia fact comes up at 26 years and says 26 years ago). From 500 years on the text says "About N years ago" and the facts are eras.
 
 The facts live in `HISTORY` in main.js; this file is the reviewed copy. **Each was checked** (October 2026)
 against Wikipedia articles, which give dates and cite their sources (not listed in References, by choice).
@@ -13,14 +13,14 @@ against Wikipedia articles, which give dates and cite their sources (not listed 
 | Ago (from 2026) | Year | Facts |
 |---|---|---|
 | 25 | 2001 | Wikipedia went online · Apple released the first iPod · Studio Ghibli's Spirited Away opened in Japan · Beijing won the vote to host the 2008 Olympics |
-| 50 | 1976 | Apple Computer was founded · Nadia Comăneci, aged 14, scored gymnastics' first perfect 10 at the Montreal Olympics · The Soweto uprising against apartheid began in South Africa · Concorde began flying passengers faster than sound |
+| 50 | 1976 | Apple Computer was founded · Nadia Comăneci, aged 14, became the first woman to score a perfect 10 in Olympic gymnastics · The Soweto uprising against apartheid began in South Africa · Concorde began flying passengers faster than sound |
 | 75 | 1951 | The first Asian Games opened in New Delhi · Libya became an independent country · Kurosawa's Rashomon won the top prize at the Venice Film Festival · UNIVAC I, one of the first commercial computers, went to work for the US Census Bureau |
 | 100 | 1926 | John Logie Baird gave the first public demonstration of television · Hirohito became emperor of Japan · Gertrude Ederle became the first woman to swim the English Channel · Robert Goddard launched the first liquid-fuelled rocket |
 | 125 | 1901 | The first Nobel Prizes were awarded · Australia's colonies joined to become one country · Marconi received the first radio signal sent across the Atlantic · The Boxer Protocol was signed, ending the Boxer Rebellion in China |
 | 150 | 1876 | Alexander Graham Bell patented the telephone · Lakota and Cheyenne warriors defeated Custer at the Little Bighorn · Baseball's National League was founded · The Ottoman Empire adopted its first constitution |
 | 175 | 1851 | Moby-Dick was published · The Taiping Rebellion began in China · Australia's first gold rush began · The yacht America won the race that became the America's Cup |
 | 200 | 1826 | Thomas Jefferson and John Adams both died on the 4th of July · The Ottoman sultan crushed the Janissaries, his own elite troops · The Treaty of Yandabo ended the first Anglo-Burmese war · Simón Bolívar gathered the new Latin American republics at the Congress of Panama |
-| 225 | 1801 | Ranjit Singh became Maharaja of the Punjab · Joseph Jacquard showed his punch-card loom, an ancestor of the computer · Toussaint Louverture gave Saint-Domingue, soon to be Haiti, a constitution · Giuseppe Piazzi discovered Ceres, the first known asteroid |
+| 225 | 1801 | Ranjit Singh became Maharaja of the Punjab · Joseph Jacquard, whose later punch-card loom was an ancestor of the computer, showed an early loom in Paris · Toussaint Louverture gave Saint-Domingue, soon to be Haiti, a constitution · Giuseppe Piazzi discovered Ceres, the first known asteroid |
 | 250 | 1776 | The American colonies declared independence · Adam Smith published The Wealth of Nations · Spain created the Viceroyalty of the Río de la Plata in South America · Ueda Akinari published the Japanese ghost stories Ugetsu Monogatari |
 | 275 | 1751 | The first volume of Diderot's Encyclopédie appeared · Benjamin Franklin published his experiments with electricity · China's Qianlong Emperor visited Nanjing on his first grand tour of the south · Carl Linnaeus, who gave plants their two-part Latin names, published Philosophia Botanica |
 | 300 | 1726 | Gulliver's Travels was published · Montevideo was founded · Isaac Newton told a friend how a falling apple set him thinking about gravity · China printed the largest encyclopedia of its kind ever made: 800,000 pages, in copper movable type |
