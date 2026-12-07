@@ -36,6 +36,7 @@
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 4px 18px 12px; font-size: 20px; }
   #play { min-width: 84px; }
+  .speed-group { display: flex; align-items: center; gap: 14px; }   /* the label wraps with its buttons */
   #speeds { display: flex; gap: 6px; }
   #year { font-size: 30px; font-weight: 600; min-width: 130px; }
   input[type=range] { flex: 1; min-width: 160px; -webkit-appearance: none; appearance: none; background: transparent; height: 22px; }
@@ -123,6 +124,7 @@
     header { min-height: 0; overflow-y: auto; }      /* a small screen scrolls the buttons, so Play is never pushed off */
     header, footer { padding-left: 12px; padding-right: 12px; }
     footer { flex: none; }
+    .checks { flex-direction: row; gap: 18px; }
     body.running #picker, body.running .sub { display: none; }
     body.running header { overflow: visible; flex: none; }
   }
@@ -135,7 +137,7 @@
     body.running input[type=range] { min-width: 60px; }
     body.running footer button { font-size: 18px; padding: 0 8px 1px; }
     body.running .check { font-size: 17px; }
-    body.running .checks { gap: 0; }
+    body.running .checks { flex-direction: column; gap: 0; }
   }
 </style>
 </head>
@@ -155,8 +157,7 @@
 <footer>
   <button id="play">▶ play</button>
   <button id="reset">↺ reset</button>
-  <span class="lbl">years per second</span>
-  <div id="speeds"></div>
+  <div class="speed-group"><span class="lbl">years per second</span><div id="speeds"></div></div>
   <span id="year">0 years</span>
   <input type="range" id="scrub" min="0" max="100" step="1" value="0" aria-label="Year">
   <div class="checks">
