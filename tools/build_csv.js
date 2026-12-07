@@ -25,11 +25,15 @@ for (const line of md.split('\n')) {
   rows[name] = { H: cell(c[2]), CW: cell(c[3]), D: cell(c[4]), life: cell(c[5]), fit: c[6].replace(/\*\*/g, '') };
 }
 
+// the height a tree has reached at its typical lifespan (the same curve as main.js)
+const topOf = ({ H, life, t50, c }) => H * Math.pow(1 - Math.exp(Math.log(1 - Math.pow(0.5, 1 / c)) / t50 * life), c);
+
 const esc = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 const header = [
   'Tree', 'Latin name', 'Row',
   'Mature height (m)', 'Height confidence', 'Crown width (m)', 'Crown confidence',
   'Trunk d.b.h. (m)', 'Trunk confidence', 'Typical lifespan (years)', 'Lifespan confidence',
+  'Height at that lifespan (m)',
   'Age at half height (t50, years)', 'Height curve shape (c)',
   'Trunk: age at half diameter (years)', 'Trunk curve shape',
   'Heights used for the fit (age: source → model, m)',
@@ -45,8 +49,10 @@ for (const sp of SPECIES) {
   out.push([
     sp.name, sp.sci, sp.group === 'more' ? 'second (other countries)' : 'first',
     sp.H, r.H.conf, sp.CW, r.CW.conf, sp.D, r.D.conf, sp.life, r.life.conf,
+    topOf(sp).toFixed(1),
     sp.t50, sp.c, sp.dt50 ?? 'default', sp.dc ?? 'default', r.fit,
   ].map(esc).join(','));
 }
-fs.writeFileSync(path.join(ROOT, 'trees.csv'), out.join('\n') + '\n');
+// the BOM tells Excel it's UTF-8 (without it →, · and á come out garbled)
+fs.writeFileSync(path.join(ROOT, 'trees.csv'), '\ufeff' + out.join('\n') + '\n');
 console.log(`trees.csv: ${out.length - 1} trees${warnings ? `, ${warnings} warning(s)` : ''}`);

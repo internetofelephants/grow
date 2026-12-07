@@ -25,7 +25,8 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
   widths). It is set when the run starts (play or scrub), not while trees are being picked: before the first
   run it fits every species, and after Reset it stays at the last run's scale until play.
   Don't reveal a tree's full size before it reaches it (no "full size" marks; tooltips show only the
-  Latin name). A label gains "full size" at 97% of final height.
+  Latin name). A label gains "full size" at 97% of the height at its lifespan (`sp.top`), or of
+  `H` with "Let trees die" off.
 
 ## Files
 - `index.html`: page, styles, controls, and the information panel markup. Loads `main.js?v=<timestamp>`
@@ -39,7 +40,7 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
   the References tab. **Generated**: after changing `SPECIES` or DATA.md's tree tables run
   `node tools/build_csv.js` (it also warns if DATA.md and main.js disagree).
 - `HISTORY.md`: the reviewed list of timeline facts (the copy in use is `HISTORY` in main.js).
-- `.claude/launch.json`: dev server `trees-dev` (`python3 -m http.server 8340`, `autoPort`).
+- `.claude/launch.json`: dev server `trees-dev` (`python3 -m http.server` on `$PORT`, else 8340; `autoPort`).
 
 ## main.js layout (top to bottom)
 utils → **species** (`SPECIES` table, `FACTS` hover text) → **growth** (`curve`, `stateAt`) → **skeletons** (`genBroad`,
@@ -65,7 +66,7 @@ replace in place or append.
 `t50` and `c` are **fitted to published heights at known ages** (see DATA.md; fits were done with small
 node scripts minimising relative error). Crown width uses the same curve 10% slower (palms: full width
 by ~year 6). Trunk: `dt50/dc` if given, else half-way at min(4·t50, 0.3·life); palms don't thicken.
-Last 15% of life: foliage thins (decline). European trees' curves come from German yield tables
+Last 15% of life: foliage thins and some branches are lost, each with everything growing from it (decline). European trees' curves come from German yield tables
 (ForestElementsR package); the yield-table site class chosen is the one heading for the EU atlas's
 typical mature height.
 
@@ -76,7 +77,8 @@ typical mature height.
 **Run flow.** No trees are picked at first; Play and the year slider are disabled while none are. Pick 1–5 trees. Once a run starts (`playing || year > 0`), the picker is locked
 (`pickerLocked`, `syncPickerLock`) so a newly picked tree can't appear fully grown and give things away.
 Reset clears to 0 years, keeps the selection, unlocks the picker. Play at the end restarts. The year shows
-as "N years". Space toggles play.
+as "N years". Space toggles play, unless the
+keyboard focus is on a button or checkbox, which it presses instead (mouse clicks drop the focus: `dropFocus`).
 
 **Phones** (`PHONE`: up to 700 px wide or 500 px high). During a run (`body.running`) the picker and the
 subtitle are hidden and labels drop the Latin name, to give the drawing room; Reset brings them back. Before
@@ -95,8 +97,8 @@ clusters at tips (`cloud` scribbles, `tuft` needle bursts, `weep` hanging strand
 (`spreadOut`, default 0.8) so foliage fills the crown. Options: `sparse` (skip some clusters), `ink`
 (lighter foliage), `tuftN`, `fruit` (apple), `flare` (buttressed base: bald cypress, teak). Conifers:
 whorls of branches with needle ticks; old trees shed lower branches (`lift`) and branch length is scaled
-over the living crown (`reach`) so they keep full width. Palm: curved ringed trunk, arching fronds,
-coconuts.
+over the living crown (`reach`) so they keep full width. Palm: curved ringed trunk, arching fronds (resting on the
+ground when young), coconuts. It leans, so it's planted left of centre (`palmShift`) and `spanOf` gives the width it needs.
 
 **Hover facts.** Pointing at a tree (its column, from the tree's current top down through its label) or
 tapping it shows a pencil-style card with its name and a 2–3 sentence fact from `FACTS`. Facts never

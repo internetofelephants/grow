@@ -109,7 +109,7 @@ Chapters used:
   [oak](https://ati.woodlandtrust.org.uk/how-to-record/species-guides/oak/) ·
   [Scots pine](https://ati.woodlandtrust.org.uk/how-to-record/species-guides/scots-pine/) ·
   [ash](https://ati.woodlandtrust.org.uk/how-to-record/species-guides/ash/)
-  · Used for: typical lifespans of English oak, Scots pine and European ash.
+  · Used for: typical lifespans of English oak, Scots pine and European ash; English oak trunk girth.
 - Woodland Trust. *Ash (Fraxinus excelsior)*.
   [Link](https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/ash/)
   · Used for: European ash height.

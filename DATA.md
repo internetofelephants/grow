@@ -9,6 +9,10 @@ and every value is **typical, not a record**.
 - **Crown width** follows the same kind of curve, 10% slower. **Trunk diameter** grows slowly all
   its life (fitted to data for giant sequoia; otherwise its half-way age is the shorter of
   4 × t50 or 30% of the lifespan).
+- **Mature height** (`H`) is where the curve levels off. Some trees reach their typical lifespan still
+  growing: black alder (16.7 of 25 m), coconut palm (23.4 of 28), silver birch (22.1 of 25), and by less
+  white pine (44.3 of 46) and beech (38.9 of 40). With "Let trees die" on, "full size" means 97% of the height
+  at the typical lifespan; off, 97% of `H`.
 - **Lifespan** is the **average** lifespan, not the maximum. Only redwood (500–700) and mountain ash
   (400) have a published average; for the rest it's the middle of the range sources give as the
   common or typical lifespan. Record ages are noted but not used.
@@ -30,9 +34,9 @@ Confidence: **●** well sourced · **◐** partly sourced or interpreted · **�
 | White pine | 46 m ● | 12 m ◐ | 1.0 m ● | 200 ● | 15 y 8 → 8 · 50 y 24 → 24 · 200 y 44 → 44 |
 | Mountain ash | 85 m ● | 18 m ○ | 2.5 m ● | 400 ● | 8 y 15 → 15 · 22 y 33 → 36 |
 | English oak | 31.5 m ● | 22 m ◐ | 2.0 m ◐ | 600 ● | Jüttner 1955 yield table, class II: 45 y 13.3 → 13.1 · 105 y 23.3 → 23.8 · 200 y 30.2 → 29.6 (rms 1.6%) |
-| Sugar maple | 32 m ● | 14 m ◐ | 0.85 m ● | 350 ● | 40 y 12 → 12 · 150 y 31 → 31 |
+| Sugar maple | 32 m ● | 14 m ◐ | 0.85 m ● | 350 ● | 30 y 9 → 9.2 · 40 y 12 → 12.6 · 150 y ~31 → 29.7 ◐ |
 | Paper birch | 21 m ● | 9 m ◐ | 0.35 m ● | 140 ● | 50 y 18 → 18 · 70 y ~20 → 20 |
-| Lombardy poplar | 18 m ● | 4 m ● | 0.8 m ○ | 40 ● | 10 y 12 → 12 · 25 y 19 → 19 ◐ |
+| Lombardy poplar | 18 m ● | 4 m ● | 0.8 m ○ | 40 ● | no heights by age found; from growth of up to 1.8 m/yr and 18 m final height: model 10 y 10.9 · 25 y 17.0 ◐ |
 | Weeping willow | 12 m ● | 13 m ● | 0.9 m ○ | 30 ● | 5 y 6 → 6 · 15 y 11 → 11 ◐ |
 | Coconut palm (tall) | 28 m ◐ | 10 m ● | 0.35 m ● | 80 ● | from trunk growth 0.4 m/yr after year 3.5: 10 y 4.6 → 4.5 · 30 y 12.6 → 12.8 · 80 y 24 → 23.4 ◐ |
 | Apple (standard) | 8 m ● | 9 m ◐ | 0.4 m ○ | 100 ○ | 10 y 5 → 5 · 25 y 7.5 → 7.5 ◐ |
@@ -70,22 +74,29 @@ typically 2.5 m d.b.h.; average lifespan 400, oldest ~500. Crown is described as
 tree's size, but not measured (estimate). *Changed:* trunk 3 → 2.5, crown 22 → 18.
 
 **English oak.** Woodland Trust: grows to 20–40 m with a broad, spreading crown; "oak may live for
-1,000 years, although 600 may be more typical on many sites". Girth typically up to 4 m (Wikipedia).
+1,000 years, although 600 may be more typical on many sites". Trunk: most oaks over 400 years
+old are more than 6 m in girth, i.e. 1.9 m across, though woodland ones may be no more than 3.5 m (Woodland
+Trust, Ancient Tree Inventory); 2 m is used for an open-grown tree at 600 (◐). Wikipedia's "typically up
+to 4 m" girth (1.3 m across) doesn't give an age.
 Height curve fitted to the Jüttner (1955) oak yield table, site class II, the class that heads for
 ~30 m, the middle of the 20–40 m range. Forest-grown oaks start slower than open-grown ones
 (2.7 m at 10 years in the model). *Changed:* height 28 → 31.5, crown 26 → 22, lifespan 800 → 600.
 
 **Sugar maple.** Silvics: ~0.3 m a year for the first 30–40 years; height growth stops around
 140–150; mature trees 27–37 m tall, 76–91 cm d.b.h., 300–400 years old. Crown 9–15 m typical
-(record 20 m). *Changed:* height 30 → 32, trunk 1.2 → 0.85, crown 18 → 14.
+(record 20 m). Good second-growth stands are 17–20 m at 50 years (model: 15). The curve was too slow at
+first (0.8 m at 10 years) and now gives 2.2 m at 10 and 5.6 m at 20; a steady 0.3 m a year would give 3 and
+6, but this kind of curve can't grow steadily from the start and also finish by 150. *Changed:* curve t50 50 → 51,
+c 2.7 → 1.6, height 30 → 32, trunk 1.2 → 0.85, crown 18 → 14.
 
 **Paper birch.** Silvics: mature stands average 21 m and 25–30 cm d.b.h.; site index 12–24 m at 50;
 mature at 60–70 years and few live beyond 140–200. *Changed:* trunk 0.5 → 0.35, lifespan 120 → 140.
 
 **Lombardy poplar.** "Up to 60 feet (18 m), spreading around 12 feet (4 m)"; most are killed by canker
 within 15 years where it's common (Gardening Know How). Grows up to 6 ft (1.8 m) a year and typically
-lives 30–50 years outside its natural habitat (Exeter Trees). *Changed:* height 30 → 18, lifespan
-50 → 40, crown 5 → 4.
+lives 30–50 years outside its natural habitat (Exeter Trees). The curve is inferred: its fastest
+is 1.3 m a year, within the published maximum. *Changed:* height 30 → 18, lifespan 50 → 40, crown 5 → 4;
+heights at 10 and 25 years listed here earlier (12 and 19 m) had no source and didn't match the model.
 
 **Weeping willow.** UF/IFAS: 30–50 ft (9–15 m) tall and as wide, fast-growing, "usually still
 short-lived to 30 years, or so". Reaches full height in 10–20 years. *Changed:* height 15 → 12,
@@ -114,16 +125,17 @@ The seven European trees use the classic German **yield tables**, which give the
 height every 5 years for each site class (I–V). For each tree I used the site class whose heights
 lead to the typical mature height given in the EU's *European Atlas of Forest Tree Species*.
 Yield tables stop at 80–150 years, so the final height (H) is fitted along with the curve
-and is consistent with the atlas range. Yield-table trees grow in stands, so they're a little taller and
+and is consistent with the atlas range. (Beech, Scots pine and silver birch came out 1 m above it, so they
+are held to the top of the range, 40, 27 and 25 m, and their curves refitted.) Yield-table trees grow in stands, so they're a little taller and
 slimmer than open-grown trees.
 
 | Tree | Height | Crown | Trunk | Lifespan | Height data and fit |
 |---|---|---|---|---|---|
 | Norway spruce | 40 m ● | 9 m ○ | 1.0 m ◐ | 250 ● | Wiedemann 1936/42, class I: 50 y 21.2 → 20.7 · 120 y 35.9 → 35.8 (rms 1.3%) |
-| European beech | 41 m ● | 18 m ○ | 1.2 m ◐ | 225 ● | Wiedemann 1931, class I.5: 60 y 20.3 → 20.2 · 140 y 35.6 → 35.3 (rms 0.4%) |
-| Scots pine | 28 m ● | 10 m ○ | 0.8 m ○ | 250 ● | Wiedemann 1943, class II.5: 55 y 15.5 → 15.4 · 140 y 25.2 → 25.3 (rms 0.5%) |
+| European beech | 40 m ● | 18 m ○ | 1.2 m ◐ | 225 ● | Wiedemann 1931, class I.5: 60 y 20.3 → 20.3 · 140 y 35.6 → 34.9 |
+| Scots pine | 27 m ● | 10 m ○ | 0.8 m ○ | 250 ● | Wiedemann 1943, class II.5: 55 y 15.5 → 15.5 · 140 y 25.2 → 24.8 |
 | European larch | 36 m ● | 10 m ○ | 1.0 m ○ | 600 ◐ | Schober 1946, class I.5: 50 y 22.4 → 22.5 · 140 y 34.8 → 34.6 (rms 0.8%) |
-| Silver birch | 26 m ● | 8 m ○ | 0.4 m ○ | 95 ● | Schwappach 1903/29, class II: 45 y 15.3 → 15.3 · 80 y 20.9 → 21.0 (rms 0.2%) |
+| Silver birch | 25 m ● | 8 m ○ | 0.4 m ○ | 95 ● | Schwappach 1903/29, class II: 45 y 15.3 → 15.4 · 80 y 20.9 → 20.9 |
 | Black alder | 25 m ● | 8 m ○ | 0.5 m ○ | 60 ● | Mitscherlich 1945, class III: 35 y 12.7 → 12.5 · 90 y 20.3 → 20.0 (rms 0.9%) |
 | European ash | 32 m ● | 15 m ○ | 1.0 m ○ | 200 ● | Wimmenauer 1919/29, class I: 50 y 22.5 → 22.5 · 120 y 31.4 → 31.0 (rms 1.0%) |
 | Kauri (NZ) | 45 m ● | 20 m ○ | 2.5 m ◐ | 800 ◐ | planted kauri, average site: 20 y 8.8 → 9.0 · 50 y 20.4 · 60 y 22.3 · 100 y 28.1 → 30.2 (rms 4.9%) |

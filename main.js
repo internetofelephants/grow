@@ -43,7 +43,7 @@ const SPECIES = [
     form: 'broad', bark: 'smooth', P: { trunk: 0.58, nodes: 7, env: 'round', angLow: 1.2, angHigh: 0.7, depth: 3, spread: 0.75, ratio: 0.68, up: 0.1, jit: 0.5, leafR: 0.13, asp: 0.6, leaf: 'cloud', sparse: 0.25} },
   { id: 'oak', name: 'English oak', sci: 'Quercus robur', H: 31.5, CW: 22, D: 2, life: 600, t50: 56, c: 1.25,
     form: 'broad', bark: 'furrow', P: { trunk: 0.3, nodes: 6, env: 'dome', angLow: 1.25, angHigh: 0.5, depth: 3, spread: 0.8, ratio: 0.7, up: 0.1, jit: 0.6, leafR: 0.12, asp: 0.85, leaf: 'cloud' } },
-  { id: 'maple', name: 'Sugar maple', sci: 'Acer saccharum', H: 32, CW: 14, D: 0.85, life: 350, t50: 50, c: 2.7,
+  { id: 'maple', name: 'Sugar maple', sci: 'Acer saccharum', H: 32, CW: 14, D: 0.85, life: 350, t50: 51, c: 1.6,
     form: 'broad', bark: 'hatch', P: { trunk: 0.28, nodes: 7, env: 'round', angLow: 1.0, angHigh: 0.35, depth: 3, spread: 0.6, ratio: 0.7, up: 0.2, jit: 0.4, leafR: 0.13, asp: 0.9, leaf: 'cloud' } },
   { id: 'birch', name: 'Paper birch', sci: 'Betula papyrifera', H: 21, CW: 9, D: 0.35, life: 140, t50: 21, c: 1.4,
     form: 'broad', bark: 'birch', P: { trunk: 0.22, nodes: 9, env: 'ovoid', angLow: 1.0, angHigh: 0.45, depth: 2, spread: 0.5, ratio: 0.7, up: 0.25, jit: 0.4, leafR: 0.14, asp: 1.0, leaf: 'cloud' } },
@@ -60,15 +60,15 @@ const SPECIES = [
   // More trees from other countries (second row of the picker; group: 'more'). Sources in DATA.md.
   { id: 'spruce', group: 'more', name: 'Norway spruce', sci: 'Picea abies', H: 40, CW: 9, D: 1, life: 250, t50: 48, c: 1.8,
     form: 'conifer', bark: 'furrow', P: { whorls: 30, cone: 1.0, droop: 0.3, lift: 0.3, needle: 1.2, tick: 1 } },
-  { id: 'beech', group: 'more', name: 'European beech', sci: 'Fagus sylvatica', H: 41, CW: 18, D: 1.2, life: 225, t50: 61, c: 1.6,
+  { id: 'beech', group: 'more', name: 'European beech', sci: 'Fagus sylvatica', H: 40, CW: 18, D: 1.2, life: 225, t50: 59, c: 1.65,
     form: 'broad', bark: 'smooth', P: { trunk: 0.22, nodes: 7, env: 'dome', angLow: 1.35, angHigh: 0.75, depth: 3, spread: 0.75, ratio: 0.7, up: 0.06, jit: 0.4, leafR: 0.12, asp: 0.85, leaf: 'cloud' } },
-  { id: 'scotspine', group: 'more', name: 'Scots pine', sci: 'Pinus sylvestris', H: 28, CW: 10, D: 0.8, life: 250, t50: 49, c: 1.3,
+  { id: 'scotspine', group: 'more', name: 'Scots pine', sci: 'Pinus sylvestris', H: 27, CW: 10, D: 0.8, life: 250, t50: 46.5, c: 1.4,
     form: 'broad', bark: 'furrow', P: { trunk: 0.6, nodes: 5, env: 'round', angLow: 1.2, angHigh: 0.8, depth: 3, spread: 0.8, ratio: 0.7, up: 0.05, jit: 0.9, leafR: 0.13, asp: 0.6, leaf: 'tuft', wob: 0.04 } },
   { id: 'teak', group: 'more', name: 'Teak', sci: 'Tectona grandis', H: 40, CW: 12, D: 1, life: 200, t50: 12, c: 0.8,
     form: 'broad', bark: 'furrow', P: { trunk: 0.45, nodes: 6, env: 'dome', angLow: 1.35, angHigh: 0.85, depth: 3, spread: 0.8, ratio: 0.7, up: 0.05, jit: 0.5, leafR: 0.15, asp: 0.8, leaf: 'cloud', ink: 0.85, flare: 1.3 } },
   { id: 'larch', group: 'more', name: 'European larch', sci: 'Larix decidua', H: 36, CW: 10, D: 1, life: 600, t50: 37.5, c: 1.3,
     form: 'conifer', bark: 'furrow', P: { whorls: 18, cone: 0.8, droop: 0.15, lift: 0.45, needle: 0.8, tick: -1, ragged: 0.4 } },
-  { id: 'silverbirch', group: 'more', name: 'Silver birch', sci: 'Betula pendula', H: 26, CW: 8, D: 0.4, life: 95, t50: 35.5, c: 1.15,
+  { id: 'silverbirch', group: 'more', name: 'Silver birch', sci: 'Betula pendula', H: 25, CW: 8, D: 0.4, life: 95, t50: 33.5, c: 1.2,
     form: 'broad', bark: 'birch', P: { trunk: 0.2, nodes: 9, env: 'ovoid', angLow: 1.15, angHigh: 0.65, depth: 2, spread: 0.6, ratio: 0.7, up: 0.12, jit: 0.4, leafR: 0.13, asp: 1.0, leaf: 'weep', weep: 0.1} },
   { id: 'alder', group: 'more', name: 'Black alder', sci: 'Alnus glutinosa', H: 25, CW: 8, D: 0.5, life: 60, t50: 35.5, c: 0.8,
     form: 'broad', bark: 'furrow', P: { trunk: 0.15, nodes: 9, env: 'ovoid', angLow: 1.1, angHigh: 0.5, depth: 2, spread: 0.5, ratio: 0.7, up: 0.15, jit: 0.4, leafR: 0.13, asp: 0.9, leaf: 'cloud' } },
@@ -79,7 +79,10 @@ const SPECIES = [
   { id: 'parana', group: 'more', name: 'Paraná pine', sci: 'Araucaria angustifolia', H: 30, CW: 15, D: 1, life: 200, t50: 21.5, c: 2.5,
     form: 'broad', bark: 'furrow', P: { trunk: 0.65, nodes: 6, env: 'cup', angLow: 1.35, angHigh: 1.0, depth: 2, spread: 0.5, ratio: 0.75, up: 0.35, jit: 0.3, leafR: 0.16, asp: 0.35, leaf: 'tuft', tuftN: 26 } },
 ];
-SPECIES.forEach((sp, i) => { sp.seed = 977 * (i + 1) + 13; });
+SPECIES.forEach((sp, i) => {
+  sp.seed = 977 * (i + 1) + 13;
+  sp.top = sp.H * curve(sp.life, sp.t50, sp.c);   // its height at its typical lifespan; some die still growing
+});
 
 // A short fact shown when hovering over a tree. Never about height or lifespan.
 // Each is checked against the sources listed in DATA.md ("Tidbits").
@@ -184,13 +187,14 @@ function stateAt(sp, year) {
   const a = letDie ? Math.min(year, sp.life) : year;
   const h = Math.max(0.12, sp.H * curve(a, sp.t50, sp.c));
   const cw = sp.form === 'palm'
-    ? sp.CW * clamp(0.3 + a / 8, 0, 1)                     // a palm's fronds are full length before its trunk forms
+    ? Math.max(0.1, sp.CW * clamp(a / 6, 0, 1))            // a palm's fronds are full length before its trunk forms
     : Math.max(0.1, sp.CW * curve(a, sp.t50 * 1.1, 1.2));
   const d = sp.form === 'palm'
     ? sp.D * clamp(0.3 + a / 8, 0, 1)                      // palms don't thicken once the trunk is up
     : Math.max(0.01, sp.D * curve(a, sp.dt50 || Math.min(sp.life * 0.3, sp.t50 * 4), sp.dc || 1.1));
   const decl = letDie ? clamp((a - sp.life * 0.85) / (sp.life * 0.15), 0, 1) : 0;
-  return { age: year, h, cw, d, g: h / sp.H, decl, fol: alive ? 1 - 0.7 * decl : 0, alive, overdue };
+  const full = h > 0.97 * (letDie ? sp.top : sp.H);      // nearly as tall as it will get
+  return { age: year, h, cw, d, g: h / sp.H, full, decl, fol: alive ? 1 - 0.7 * decl : 0, alive, overdue };
 }
 
 // ---------- skeletons (built once per species, in metres at maturity)
@@ -205,23 +209,24 @@ const ENV = {
 function genBroad(sp) {
   const P = sp.P, r = mulberry32(sp.seed);
   const segs = [], tips = [];
-  const add = (x1, y1, x2, y2, w1, w2, depth, birth) => segs.push({ x1, y1, x2, y2, w1, w2, depth, birth });
+  // `from` is the index of the branch it grows from (-1: the trunk)
+  const add = (x1, y1, x2, y2, w1, w2, depth, birth, from = -1) => segs.push({ x1, y1, x2, y2, w1, w2, depth, birth, from }) - 1;
   const wob = P.wob || 0.015;
 
-  function sub(x, y, ang, len, depth, w, birth) {
+  function sub(x, y, ang, len, depth, w, birth, from) {
     const x2 = x + Math.sin(ang) * len, y2 = y + Math.cos(ang) * len;
     const w2 = w * 0.7;
-    add(x, y, x2, y2, w, w2, depth, birth);
-    if (depth >= P.depth + 1) { tips.push({ x: x2, y: y2, birth: birth + 0.05, depth }); return; }
+    const me = add(x, y, x2, y2, w, w2, depth, birth, from);
+    if (depth >= P.depth + 1) { tips.push({ x: x2, y: y2, birth: birth + 0.05, from: me }); return; }
     const side = r() < 0.5 ? 1 : -1;
     let a1 = ang + side * P.spread * (0.3 + 0.3 * r());
     let a2 = ang - side * P.spread * (0.7 + 0.5 * r());
     a1 = lerp(a1, 0, P.up) + (r() - 0.5) * P.jit * 0.4;
     a2 = lerp(a2, 0, P.up) + (r() - 0.5) * P.jit * 0.4;
     const nb = birth + 0.1 + r() * 0.05;
-    sub(x2, y2, a1, len * P.ratio * (0.9 + r() * 0.2), depth + 1, w2, nb);
-    sub(x2, y2, a2, len * P.ratio * (0.6 + r() * 0.3), depth + 1, w2 * 0.8, nb + 0.03);
-    if (depth >= P.depth) tips.push({ x: x2, y: y2, birth: nb, depth });
+    sub(x2, y2, a1, len * P.ratio * (0.9 + r() * 0.2), depth + 1, w2, nb, me);
+    sub(x2, y2, a2, len * P.ratio * (0.6 + r() * 0.3), depth + 1, w2 * 0.8, nb + 0.03, me);
+    if (depth >= P.depth) tips.push({ x: x2, y: y2, birth: nb, from: me });
   }
 
   // trunk, then the main axis up through the crown, with laterals at each node
@@ -241,7 +246,7 @@ function genBroad(sp) {
     add(x, y, nx, ny, w, nw, 1, 0);
     x = nx; y = ny; w = nw;
   }
-  tips.push({ x, y, birth: 0, depth: 1 });
+  tips.push({ x, y, birth: 0, from: -1 });
 
   // stretch into the species' mature height and crown width, leaving room for the leaf clusters
   let mx = 0.01, my = 0.01;
@@ -477,10 +482,12 @@ function drawBroad(tr, st, cx, gy, pxm, alpha) {
     const fh = Math.min(sk.segs[0].y2 * 0.2, 2.5) * sy;     // up to 2.5 m of swollen, buttressed base
     limb(cx, gy, cx, gy - fh, wpx * P.flare, wpx, tr.seed + 3, alpha, sp.bark);
   }
+  const gone = [];                        // branches an old tree has lost, with everything growing from them
   sk.segs.forEach((s, i) => {
+    gone[i] = !!gone[s.from] || (s.depth >= 2 && st.decl > 0 && hash(tr.seed + i * 31) < st.decl * 0.35 * (s.depth - 1) / P.depth);
+    if (gone[i]) return;
     const vis = s.birth === 0 ? 1 : clamp((st.g - s.birth) / 0.1, 0, 1);
     if (vis <= 0) return;
-    if (s.depth >= 2 && st.decl > 0 && hash(tr.seed + i * 31) < st.decl * 0.35 * (s.depth - 1) / P.depth) return;
     const x1 = cx + s.x1 * sx, y1 = gy - s.y1 * sy;
     const x2 = cx + lerp(s.x1, s.x2, vis) * sx, y2 = gy - lerp(s.y1, s.y2, vis) * sy;
     limb(x1, y1, x2, y2, s.w1 * wpx, lerp(s.w1, s.w2, vis) * wpx, tr.seed + i * 7, alpha, s.depth === 0 ? sp.bark : (s.w1 * wpx > 5 ? sp.bark : 'hatch'));
@@ -488,6 +495,7 @@ function drawBroad(tr, st, cx, gy, pxm, alpha) {
   if (st.fol <= 0) return;
   const fa = alpha * (0.35 + 0.25 * st.fol) * (P.ink || 1);
   sk.tips.forEach((tp, i) => {
+    if (gone[tp.from]) return;
     const vis = tp.birth === 0 ? 1 : clamp((st.g - tp.birth) / 0.1, 0, 1);
     if (vis <= 0) return;
     const hs = hash(tr.seed * 3 + i * 101);
@@ -545,8 +553,15 @@ function drawConifer(tr, st, cx, gy, pxm, alpha) {
   });
 }
 
+// A palm leans right as it grows, so it's planted left of centre (by this many metres) to stay in its column.
+const palmShift = sp => sp.P.lean * sp.H / 2;
+const FROND = 1.14;                       // how far the longest fronds spread, relative to the crown width
+// The width in metres a full-grown tree needs.
+const spanOf = sp => (sp.form === 'palm' ? sp.CW * FROND + palmShift(sp) * 2 : sp.CW);
+
 function drawPalm(tr, st, cx, gy, pxm, alpha) {
   const sp = tr.sp;
+  cx -= palmShift(sp) * pxm;
   const crown = st.cw * pxm;
   const trunkH = Math.max(0, st.h * pxm - crown * 0.18);
   const lean = sp.P.lean * trunkH;
@@ -569,7 +584,7 @@ function drawPalm(tr, st, cx, gy, pxm, alpha) {
     const Lf = crown * 0.52 * (0.85 + 0.3 * r());
     const side = Math.abs(Math.sin(ang));
     const c1x = tx + Math.sin(ang) * Lf * 0.5, c1y = ty - Lf * (0.3 + 0.35 * Math.cos(ang));
-    const ex = tx + Math.sin(ang) * Lf * 0.95, ey = ty - Math.cos(ang) * Lf * 0.35 + Lf * 0.45 * side;
+    const ex = tx + Math.sin(ang) * Lf * 0.95, ey = Math.min(gy - 1, ty - Math.cos(ang) * Lf * 0.35 + Lf * 0.45 * side);   // a young palm's fronds rest on the ground
     ctx.globalAlpha = fa;
     ctx.lineWidth = 0.9;
     ctx.beginPath();
@@ -585,7 +600,7 @@ function drawPalm(tr, st, cx, gy, pxm, alpha) {
       const l = Lf * 0.13 * (1 - t * 0.6);
       for (const s of [-1, 1]) {
         ctx.moveTo(bx, by);
-        ctx.lineTo(bx + (gx * 0.5 - gz * s) * l, by + (gz * 0.5 + gx * s) * l + l * 0.5);
+        ctx.lineTo(bx + (gx * 0.5 - gz * s) * l, Math.min(gy, by + (gz * 0.5 + gx * s) * l + l * 0.5));
       }
     }
     ctx.stroke();
@@ -690,7 +705,7 @@ function labelLines(sp, st, colW) {
   if (st.alive) {
     lines.push({ text: fmtM(st.h), size: fs - 1, alpha: 0.85 });
     const status = [];
-    if (st.g > 0.97) status.push('full size');
+    if (st.full) status.push('full size');
     if (st.overdue) status.push(`† would have died at ${yrs(sp.life)}`);
     if (status.length) lines.push({ text: status.join(' · '), size: fs - 3, alpha: 0.6 });
   } else {
@@ -723,8 +738,8 @@ function labelRoom(colW) {
   let room = 0;
   for (const tr of trees) {
     const sp = tr.sp;
-    const old = { age: maxYear(), h: sp.H, g: 1, alive: true, overdue: true };
-    const dead = { age: maxYear(), h: sp.H, g: 1, alive: false, overdue: true };
+    const old = { h: sp.H, full: true, alive: true, overdue: true };
+    const dead = { h: sp.H, full: true, alive: false, overdue: true };
     room = Math.max(room, labelHeight(labelLines(sp, old, colW)), labelHeight(labelLines(sp, dead, colW)));
   }
   return Math.ceil(room) + 8;
@@ -764,7 +779,7 @@ const maxYear = () => (trees.length ? Math.max(...trees.map(t => t.sp.life)) + 2
 // doesn't give away how big they get; before the first run the scale fits every species.
 function targetView(colW, plotH) {
   let h = 0, w = 0;
-  for (const sp of pickerLocked() ? trees.map(tr => tr.sp) : SPECIES) { h = Math.max(h, sp.H); w = Math.max(w, sp.CW); }
+  for (const sp of pickerLocked() ? trees.map(tr => tr.sp) : SPECIES) { h = Math.max(h, sp.H); w = Math.max(w, spanOf(sp)); }
   return Math.max(3, h * 1.12, w * plotH / (colW * 0.92));
 }
 
@@ -819,6 +834,10 @@ function placeHistory(text, g) {
   const later = year + (HIST_IN + histHold() + HIST_OUT) * speed, pad = 10;
   const boxes = trees.map((tr, i) => {
     const st = stateAt(tr.sp, later), cx = g.x0 + g.colW * (i + 0.5);
+    if (tr.sp.form === 'palm') {                         // from the foot of its trunk across to its leaning crown
+      const foot = cx - palmShift(tr.sp) * g.pxm, half = st.cw * FROND / 2 * g.pxm + pad;
+      return { x1: foot - half, x2: foot + tr.sp.P.lean * st.h * g.pxm + half, y1: g.gy - (st.h + st.cw * 0.1) * g.pxm - pad };
+    }
     const half = Math.max(st.cw * g.pxm / 2, st.d * g.pxm, 3) + pad;
     return { x1: cx - half, x2: cx + half, y1: g.gy - st.h * g.pxm - pad };
   });
@@ -883,6 +902,10 @@ const scrub = $('#scrub'), playBtn = $('#play');
 let msgTimer = 0;
 let introUp = false;                    // the intro is covering the app
 
+// After a mouse click or tap a control lets go of the focus, so Space plays and pauses. Someone moving
+// around with the keyboard keeps their place.
+function dropFocus(el) { if (!el.matches(':focus-visible')) el.blur(); }
+
 function say(text) {
   const m = $('#msg');
   m.textContent = text;
@@ -904,7 +927,7 @@ function buildPicker() {
     b.textContent = sp.name;
     b.dataset.id = sp.id;
     b.title = sp.sci;
-    b.onclick = () => { toggle(sp.id); b.blur(); };
+    b.onclick = () => { toggle(sp.id); dropFocus(b); };
     box.appendChild(b);
   }
   const m = document.createElement('span');
@@ -935,12 +958,12 @@ function setPlaying(p) {
 }
 
 playBtn.onclick = () => {
-  if (!playing && year >= maxYear()) year = 0;
+  if (!playing && year >= maxYear()) { year = 0; clearHistory(); }
   setPlaying(!playing);
-  playBtn.blur();
+  dropFocus(playBtn);
 };
 // Reset clears the run (keeping the chosen trees) so new trees can be picked before playing again.
-$('#reset').onclick = e => { year = 0; setPlaying(false); clearHistory(); e.target.blur(); };
+$('#reset').onclick = e => { year = 0; setPlaying(false); clearHistory(); dropFocus(e.target); };
 
 // Once a run has started (playing, paused or finished), the trees can't be changed until Reset:
 // adding a tree mid-run would show it fully grown and give the game away.
@@ -963,14 +986,14 @@ for (const s of SPEEDS) {
   b.onclick = () => {
     speed = s;
     document.querySelectorAll('#speeds button').forEach(x => x.classList.toggle('on', x === b));
-    b.blur();
+    dropFocus(b);
   };
   if (s === speed) b.classList.add('on');
   $('#speeds').appendChild(b);
 }
 
 scrub.addEventListener('pointerdown', () => { scrubbing = true; });
-window.addEventListener('pointerup', () => { scrubbing = false; });
+for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => { scrubbing = false; });
 scrub.addEventListener('input', () => { year = +scrub.value; clearHistory(); });
 
 window.addEventListener('keydown', e => {
@@ -980,11 +1003,15 @@ window.addEventListener('keydown', e => {
     return;
   }
   if (e.key === '?') { e.preventDefault(); openGuide(); return; }
-  if (e.code === 'Space' && e.target.tagName !== 'INPUT') { e.preventDefault(); playBtn.click(); }
+  // Space plays or pauses, unless the keyboard is on a button or checkbox, where it presses that
+  if (e.code === 'Space' && !e.target.closest('button, input[type=checkbox]')) {
+    e.preventDefault();
+    if (!e.repeat) playBtn.click();
+  }
 });
 
-$('#letDie').addEventListener('change', e => { letDie = e.target.checked; });
-$('#muteHistory').addEventListener('change', e => { muteHistory = e.target.checked; if (muteHistory) clearHistory(); });
+$('#letDie').addEventListener('change', e => { letDie = e.target.checked; dropFocus(e.target); });
+$('#muteHistory').addEventListener('change', e => { muteHistory = e.target.checked; if (muteHistory) clearHistory(); dropFocus(e.target); });
 
 // ---------- information & guide panel
 const guide = $('#guide'), helpBtn = $('#helpBtn');
@@ -998,18 +1025,20 @@ function guideTab(name) {
   guide.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
 }
 
-function openGuide(tab) {
-  if (tab) guideTab(tab);
+let guideFrom = null;                   // what had the focus before the panel opened
+
+function openGuide() {
+  guideFrom = document.activeElement;
   guide.hidden = false;
   $('#guideClose').focus();
 }
 
 function closeGuide() {
   guide.hidden = true;
-  helpBtn.focus();
+  guideFrom.focus();                    // (if it was the page itself, this does nothing)
 }
 
-helpBtn.onclick = () => openGuide();
+helpBtn.onclick = () => { dropFocus(helpBtn); openGuide(); };
 $('#guideClose').onclick = closeGuide;
 guide.addEventListener('click', e => { if (e.target === guide) closeGuide(); });   // click outside the sheet
 guide.querySelectorAll('.tabs button').forEach(b => { b.onclick = () => guideTab(b.dataset.tab); });
