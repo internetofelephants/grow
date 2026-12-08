@@ -884,7 +884,7 @@ function render(dt) {
 // ---------- history text
 const HIST_IN = 0.8, HIST_OUT = 0.8;                  // seconds
 const histHold = () => (speed === 5 ? 3 : 4);          // time fully shown
-let hist = null, histPending = 0, histPrev = 0, muteHistory = false;
+let hist = null, histPending = 0, histPrev = 0, muteHistory = true;
 
 // Note markers the run has just passed (only while playing, so scrubbing doesn't fire them).
 function checkHistory() {

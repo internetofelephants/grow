@@ -116,7 +116,7 @@ mention height or lifespan or hint at which tree ends up biggest or oldest; each
 current year using each fact's real year) or "About 500 years ago, ...". It's placed in the top-most free
 spot that no tree will reach before it fades (trees' size when it will have faded), shrinking or running as
 one line along the sky if needed; if nothing fits it's skipped. Only the latest passed marker waits while
-one is showing. Scrubbing and Reset clear it. The "Mute history facts" checkbox (under "Let trees die", default off) turns it off. Facts were checked against Wikipedia (not in References).
+one is showing. Scrubbing and Reset clear it. The "Mute history facts" checkbox (under "Let trees die", default on) keeps it off until unticked. Facts were checked against Wikipedia (not in References).
 
 **Information panel.** ? button (top right) or the `?` key opens "Information & guide" with three tabs:
 Instructions (simple how-to, written in `index.html`; it must never hint at which tree grows
