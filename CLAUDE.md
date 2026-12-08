@@ -18,7 +18,7 @@ others at the same fixed scale, and which outlive which. Repo: https://github.co
 
 ## Look and feel (rules)
 - Everything is pencil on paper: graphite strokes (`INK` #2e2d33) on a paper texture (`PAPER` #f3efe5),
-  handwritten Caveat font (Google Fonts). No colour. (▶ is followed by U+FE0E so iPhones
+  handwritten Caveat font (served from `fonts/`, not from Google, so the page loads nothing from other sites). No colour. (▶ is followed by U+FE0E so iPhones
   don't show it as a coloured emoji.)
 - Every pencil stroke takes a seed so its wobble is identical every frame (no boiling).
 - Controls, their labels and tooltips are in lower case (play, let trees die); tree names, headings and full
